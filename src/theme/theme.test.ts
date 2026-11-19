@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import tokens from '../../docs/design-system/tokens.json';
-import theme, { darkTheme, lightTheme, paletteFor } from './theme';
+import theme, { cssVarsTheme, darkTheme, lightTheme, paletteFor } from './theme';
 import { m3Dark, m3Light } from './tokens';
 
 const camel = (name: string) => name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
@@ -95,5 +95,19 @@ describe('M3 type scale and shapes (NAB-142)', () => {
     expect(dialog({ theme: lightTheme })).toMatchObject({ borderRadius: 28 });
     const appBar = c.MuiAppBar?.styleOverrides?.root as (p: { theme: typeof darkTheme }) => Record<string, unknown>;
     expect(appBar({ theme: darkTheme })).toMatchObject({ backgroundColor: m3Dark.surfaceContainer, boxShadow: 'none' });
+  });
+});
+
+describe('CSS-variables theme (NAB-143)', () => {
+  it('carries both colour schemes', () => {
+    expect(cssVarsTheme.colorSchemes.light.palette.m3).toEqual(m3Light);
+    expect(cssVarsTheme.colorSchemes.dark.palette.m3).toEqual(m3Dark);
+    expect(cssVarsTheme.colorSchemes.dark.palette.primary.main).toBe(m3Dark.primary);
+  });
+
+  it('turns every M3 role into a CSS variable, so sx can read m3.* in either mode', () => {
+    const vars = cssVarsTheme.vars.palette as unknown as { m3: Record<string, string>; tertiary: { main: string } };
+    expect(vars.m3.primaryContainer).toMatch(/^var\(--mui-palette-m3-primaryContainer/);
+    expect(vars.tertiary.main).toMatch(/^var\(--mui-palette-tertiary-main/);
   });
 });

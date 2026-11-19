@@ -108,6 +108,15 @@ describe('GlobalHeader (NAB-93)', () => {
     });
   });
 
+  it('offers the light/dark toggle in the bar and in the phone menu (NAB-143)', async () => {
+    render(<GlobalHeader />);
+    expect(screen.getByRole('button', { name: 'التبديل إلى الوضع الداكن' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'القائمة' }));
+    const menu = await screen.findByRole('navigation', { name: 'قائمة الموقع' });
+    expect(within(menu).getByRole('button', { name: 'التبديل إلى الوضع الداكن' })).toBeInTheDocument();
+  });
+
   describe('phone menu (NAB-99)', () => {
     it('opens from the menu button and lists every page link', async () => {
       render(<GlobalHeader />);

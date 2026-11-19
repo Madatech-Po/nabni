@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { createClient } from '@/utils/supabase/server';
 import AdminNav from '@/components/admin/AdminNav';
 import AdminAccountActions from '@/components/admin/AdminAccountActions';
+import ThemeModeToggle from '@/components/theme/ThemeModeToggle';
 import { getHeaderNotifications } from '@/components/notifications/headerNotifications';
 
 // The middleware only guarantees a signed-in user; the role check lives here so every /admin
@@ -31,6 +32,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <Typography variant="h6" fontWeight="bold" sx={{ whiteSpace: 'nowrap' }}>لوحة تحكم نبني</Typography>
             <AdminNav />
             <Box sx={{ flexGrow: 1 }} />
+            <ThemeModeToggle sx={{ alignSelf: { xs: 'flex-start', md: 'center' } }} />
             <AdminAccountActions notifications={notifications} />
           </Stack>
         </Container>

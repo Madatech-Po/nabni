@@ -1,4 +1,10 @@
-import { createTheme, type PaletteOptions, type Theme, type ThemeOptions } from '@mui/material/styles';
+import {
+  createTheme,
+  experimental_extendTheme as extendTheme,
+  type PaletteOptions,
+  type Theme,
+  type ThemeOptions,
+} from '@mui/material/styles';
 import { m3Dark, m3Light, type M3Scheme } from './tokens';
 
 // يَنبوع — Material Design 3 theme (docs/design-system/README.md, v2).
@@ -171,5 +177,17 @@ export const sharedThemeOptions: Omit<ThemeOptions, 'palette'> = {
 
 export const lightTheme = createTheme({ ...sharedThemeOptions, palette: paletteFor('light') });
 export const darkTheme = createTheme({ ...sharedThemeOptions, palette: paletteFor('dark') });
+
+/**
+ * The app theme (NAB-143): both schemes as CSS variables, so the server renders one stylesheet and
+ * the colour scheme switches on <html data-mui-color-scheme> without a flash or a re-render.
+ */
+export const cssVarsTheme = extendTheme({
+  ...sharedThemeOptions,
+  colorSchemes: {
+    light: { palette: paletteFor('light') },
+    dark: { palette: paletteFor('dark') },
+  },
+} as Parameters<typeof extendTheme>[0]);
 
 export default lightTheme;

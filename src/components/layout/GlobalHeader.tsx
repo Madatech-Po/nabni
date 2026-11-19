@@ -6,6 +6,7 @@ import { AppBar, Toolbar, Typography, Button, Box, Container, Drawer, IconButton
 import MenuIcon from '@mui/icons-material/Menu';
 import SignOutButton from './SignOutButton';
 import NotificationBell from '@/components/notifications/NotificationBell';
+import ThemeModeToggle from '@/components/theme/ThemeModeToggle';
 import type { HeaderNotifications } from '@/components/notifications/headerNotifications';
 
 // One list for the desktop bar and the phone menu (NAB-99). `visitorsOnly` links are hidden
@@ -93,6 +94,8 @@ export default function GlobalHeader({ signedIn = false, notifications }: { sign
           </Box>
 
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            {/* Light/dark (NAB-143): in the bar on desktop, inside the menu on phones. */}
+            <ThemeModeToggle sx={{ display: { xs: 'none', md: 'inline-flex' } }} />
             {signedIn && (
               <NotificationBell
                 unreadCount={notifications?.unreadCount ?? 0}
@@ -130,6 +133,9 @@ export default function GlobalHeader({ signedIn = false, notifications }: { sign
             ))}
           </List>
           <Divider sx={{ my: 2 }} />
+          <Box sx={{ display: 'flex', justifyContent: 'center', mb: 1 }}>
+            <ThemeModeToggle />
+          </Box>
           <Box onClick={() => setMenuOpen(false)}>
             <AccountActions signedIn={signedIn} stacked />
           </Box>

@@ -37,6 +37,12 @@ describe('AdminLayout', () => {
     expect(screen.getByText('page')).toBeInTheDocument();
   });
 
+  it('offers the light/dark toggle (NAB-143)', async () => {
+    render(await AdminLayout({ children: <p>page</p> }));
+
+    expect(screen.getByRole('button', { name: 'التبديل إلى الوضع الداكن' })).toBeInTheDocument();
+  });
+
   it('sends non-admins away before reading any notifications', async () => {
     mock = createSupabaseMock(() => ({ data: { role: 'parent', is_active: true } }));
 
