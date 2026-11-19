@@ -2,7 +2,7 @@ import { Box, Container, Grid, Typography, Link as MuiLink } from '@mui/material
 import Link from 'next/link';
 import Logo from '@/components/brand/Logo';
 
-// Footer link columns: add a page by adding an entry (e.g. /privacy and /terms, NAB-89).
+// Footer link columns: add a page by adding an entry.
 export const FOOTER_COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
   {
     title: 'روابط سريعة',
@@ -14,7 +14,11 @@ export const FOOTER_COLUMNS: { title: string; links: { href: string; label: stri
   },
   {
     title: 'تواصل',
-    links: [{ href: '/contact', label: 'تواصل معنا' }],
+    links: [
+      { href: '/contact', label: 'تواصل معنا' },
+      { href: '/privacy', label: 'سياسة الخصوصية' },
+      { href: '/terms', label: 'الشروط والأحكام' },
+    ],
   },
 ];
 

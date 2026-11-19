@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Box, Button, TextField, Alert, FormControl, InputLabel, Select, MenuItem, SelectChangeEvent } from '@mui/material';
+import { Box, Button, TextField, Alert, FormControl, InputLabel, Select, MenuItem, SelectChangeEvent, Typography, Link as MuiLink } from '@mui/material';
+import Link from 'next/link';
 import { createClient } from '@/utils/supabase/client';
 import { ltrInput } from '@/utils/ltrInput';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -155,6 +156,17 @@ export default function RegisterForm() {
       <Button variant="contained" size="large" type="submit" fullWidth sx={{ mt: 2 }} disabled={loading}>
         {loading ? 'جاري التسجيل...' : 'إنشاء حساب'}
       </Button>
+      {/* Sign-up consent (NAB-159): creating an account means accepting the terms and the privacy policy. */}
+      <Typography variant="body2" color="text.secondary" align="center">
+        بإنشاء حسابك فإنك توافق على{' '}
+        <MuiLink component={Link} href="/terms" underline="hover">
+          الشروط والأحكام
+        </MuiLink>{' '}
+        و
+        <MuiLink component={Link} href="/privacy" underline="hover">
+          سياسة الخصوصية
+        </MuiLink>
+      </Typography>
     </Box>
   );
 }

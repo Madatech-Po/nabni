@@ -26,3 +26,17 @@ describe('GlobalFooter links and copy (NAB-146)', () => {
     expect(document.body).not.toHaveTextContent('مصر');
   });
 });
+
+describe('GlobalFooter legal links (NAB-159)', () => {
+  it('lists the privacy policy and the terms in FOOTER_COLUMNS', () => {
+    const links = FOOTER_COLUMNS.flatMap((column) => column.links);
+    expect(links).toContainEqual({ href: '/privacy', label: 'سياسة الخصوصية' });
+    expect(links).toContainEqual({ href: '/terms', label: 'الشروط والأحكام' });
+  });
+
+  it('links to the privacy policy and the terms', () => {
+    render(<GlobalFooter />);
+    expect(screen.getByRole('link', { name: 'سياسة الخصوصية' })).toHaveAttribute('href', '/privacy');
+    expect(screen.getByRole('link', { name: 'الشروط والأحكام' })).toHaveAttribute('href', '/terms');
+  });
+});

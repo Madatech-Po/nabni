@@ -133,4 +133,13 @@ describe('RegisterForm', () => {
 
     await vi.waitFor(() => expect(router.push).toHaveBeenCalledWith('/dashboard'));
   });
+
+  it('says that signing up accepts the terms and the privacy policy, with links to both (NAB-159)', () => {
+    render(<RegisterForm />);
+
+    expect(screen.getByText(/بإنشاء حسابك فإنك توافق على/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'الشروط والأحكام' })).toHaveAttribute('href', '/terms');
+    expect(screen.getByRole('link', { name: 'سياسة الخصوصية' })).toHaveAttribute('href', '/privacy');
+    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+  });
 });
