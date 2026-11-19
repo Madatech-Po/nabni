@@ -15,7 +15,7 @@ export default function RegisterPage() {
           إنشاء حساب جديد
         </Typography>
         <Typography variant="body2" color="text.secondary" mb={3}>
-          انضم إلينا كولي أمر أو معلم
+          انضم إلينا كولي أمر أو كمعلم ومختص
         </Typography>
         
         {/* RegisterForm reads ?redirectTo via useSearchParams, which needs a Suspense boundary to prerender. */}

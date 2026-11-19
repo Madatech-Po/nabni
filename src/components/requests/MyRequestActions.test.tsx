@@ -36,7 +36,7 @@ describe('MyRequestActions', () => {
     render(<MyRequestActions requestId="r1" status="removed" />);
 
     expect(screen.getByText('مخفي بواسطة الإدارة')).toBeInTheDocument();
-    expect(screen.getByText(/أخفت إدارة نبني هذا الطلب/)).toBeInTheDocument();
+    expect(screen.getByText(/أخفت إدارة يَنبوع هذا الطلب/)).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'تعديل' })).not.toBeInTheDocument();
     expect(buttonNames()).toEqual([]);
   });

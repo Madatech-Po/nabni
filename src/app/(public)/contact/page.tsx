@@ -19,7 +19,7 @@ export default async function ContactPage() {
         تواصل معنا
       </Typography>
       <Typography variant="body1" color="text.secondary" mb={4}>
-        عندك سؤال أو اقتراح أو واجهتك مشكلة؟ اكتب لنا وسيرد عليك فريق نبني.
+        عندك سؤال أو اقتراح، أو واجهتك مشكلة؟ اكتب لنا وفريق يَنبوع يرد عليك في أقرب وقت.
       </Typography>
       <ContactForm defaults={defaults} />
     </Container>

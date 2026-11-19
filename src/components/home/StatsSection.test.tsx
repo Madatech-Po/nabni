@@ -9,7 +9,7 @@ describe('StatsSection (NAB-123)', () => {
     render(<StatsSection stats={stats} />);
 
     expect(screen.getByText('٤')).toBeInTheDocument();
-    expect(screen.getByText('متخصص موثّق على نبني')).toBeInTheDocument();
+    expect(screen.getByText('متخصص موثّق على يَنبوع')).toBeInTheDocument();
     expect(screen.getByText('٢')).toBeInTheDocument();
     expect(screen.getByText('طلب مفتوح الآن')).toBeInTheDocument();
     expect(screen.getByText('٣')).toBeInTheDocument();

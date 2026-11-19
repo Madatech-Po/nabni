@@ -9,25 +9,25 @@ import { containerSx, type Tone } from '@/theme/tones';
 const FEATURES = [
   {
     id: 1,
-    title: 'أنشئ ملفًا احترافيًا',
+    title: 'ملف مهني يعرّف بخبرتك',
     icon: <GraduationCap size={32} />,
     tone: 'primary' as Tone,
   },
   {
     id: 2,
-    title: 'استقبل طلبات جديدة باستمرار',
+    title: 'طلبات جديدة من الأسر',
     icon: <MailOpen size={32} />,
     tone: 'tertiary' as Tone,
   },
   {
     id: 3,
-    title: 'ملف موثّق يطمئن أولياء الأمور',
+    title: 'توثيق يطمّن الأهالي',
     icon: <BadgeCheck size={32} />,
     tone: 'secondary' as Tone,
   },
   {
     id: 4,
-    title: 'التسجيل مجاني دائمًا',
+    title: 'التسجيل مجاني',
     icon: <CheckCircle2 size={32} />,
     tone: 'primary' as Tone,
   }
@@ -73,10 +73,10 @@ export default function EducatorCTASection() {
       <Container maxWidth="lg">
         <Box sx={{ textAlign: 'center', mb: 6 }}>
           <Typography variant="h2" gutterBottom>
-            هل أنت متخصص تعليمي؟
+            أنت معلم أو مختص؟
           </Typography>
           <Typography variant="body1" sx={{ maxWidth: 800, mx: 'auto' }}>
-            انضم إلى منصة نبني وأنشئ ملفك الاحترافي مجانًا، وابدأ في الوصول إلى أولياء الأمور الباحثين عن خدماتك التعليمية.
+            انضم إلى يَنبوع وأنشئ ملفك مجانًا، وخلّ الأسر اللي تدوّر على خبرتك توصل لك بسهولة.
           </Typography>
         </Box>
 
@@ -106,7 +106,7 @@ export default function EducatorCTASection() {
 
         <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, flexWrap: 'wrap' }}>
           <Button component={Link} href="/register?role=educator" variant="contained" size="large">
-            سجل كمتخصص الآن
+            سجّل كمختص
           </Button>
           <Button
             component={Link}
@@ -115,7 +115,7 @@ export default function EducatorCTASection() {
             size="large"
             sx={{ color: 'm3.onPrimaryContainer', borderColor: 'm3.onPrimaryContainer', '&:hover': { borderColor: 'm3.onPrimaryContainer' } }}
           >
-            تعرف على كيفية عمل المنصة
+            تعرّف على يَنبوع
           </Button>
         </Box>
       </Container>

@@ -4,7 +4,7 @@ import { MapPin, Briefcase } from 'lucide-react';
 import type { EducatorDirectoryItem } from '@/services/tutors';
 
 export default function TutorCard({ tutor }: { tutor: EducatorDirectoryItem }) {
-  const fullName = tutor.full_name || 'معلم نبني';
+  const fullName = tutor.full_name || 'معلم يَنبوع';
   const initial = getInitial(fullName);
 
   return (

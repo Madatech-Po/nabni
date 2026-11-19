@@ -17,7 +17,7 @@ interface StatCard {
 // Real counts from public_home_stats() (NAB-123). It is a pilot, so the numbers are small:
 // they are shown as they are, without "+" or rounding up.
 const CARDS: StatCard[] = [
-  { key: 'verified_active_educators', icon: <SchoolRounded />, label: 'متخصص موثّق على نبني', tone: 'primary' },
+  { key: 'verified_active_educators', icon: <SchoolRounded />, label: 'متخصص موثّق على يَنبوع', tone: 'primary' },
   { key: 'open_requests', icon: <DescriptionRounded />, label: 'طلب مفتوح الآن', tone: 'tertiary' },
   { key: 'governorates_covered', icon: <PlaceRounded />, label: 'محافظة يعمل فيها متخصصونا', tone: 'secondary' },
   { key: 'accepted_offers_total', icon: <HandshakeRounded />, label: 'اتفاق تم بين ولي أمر ومتخصص', tone: 'primary' },
@@ -32,7 +32,7 @@ export default function StatsSection({ stats }: { stats: PublicHomeStats | null 
   if (cards.length === 0) return null;
 
   return (
-    <Box component="section" aria-label="نبني بالأرقام" sx={{ py: 8, bgcolor: 'm3.surfaceContainerLow' }}>
+    <Box component="section" aria-label="يَنبوع بالأرقام" sx={{ py: 8, bgcolor: 'm3.surfaceContainerLow' }}>
       <Container maxWidth="lg">
         <Grid container spacing={4} justifyContent="center">
           {cards.map((card) => (

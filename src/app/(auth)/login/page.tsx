@@ -15,7 +15,7 @@ export default function LoginPage() {
           تسجيل الدخول
         </Typography>
         <Typography variant="body2" color="text.secondary" mb={3}>
-          أهلاً بك مجدداً في منصة نبني
+          هلا فيك من جديد في يَنبوع
         </Typography>
         
         {/* LoginForm reads ?redirectTo via useSearchParams, which needs a Suspense boundary to prerender. */}

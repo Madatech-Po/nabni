@@ -47,7 +47,7 @@ describe('Home page (NAB-123)', () => {
   it('shows real counts, educators and requests', async () => {
     render(await Home());
 
-    expect(screen.getByText('متخصص موثّق على نبني')).toBeInTheDocument();
+    expect(screen.getByText('متخصص موثّق على يَنبوع')).toBeInTheDocument();
     expect(screen.getByText('متخصص 1')).toBeInTheDocument();
     expect(screen.getByText('طلب تأسيس حقيقي')).toBeInTheDocument();
   });
@@ -76,9 +76,9 @@ describe('Home page (NAB-123)', () => {
     render(await Home());
 
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
-    expect(screen.queryByText('متخصص موثّق على نبني')).not.toBeInTheDocument();
-    expect(screen.queryByText('يبحث أولياء الأمور الآن عن...')).not.toBeInTheDocument();
-    expect(screen.queryByText(/اكتشف الخدمات التعليمية/)).not.toBeInTheDocument();
+    expect(screen.queryByText('متخصص موثّق على يَنبوع')).not.toBeInTheDocument();
+    expect(screen.queryByText('الأهالي يدوّرون الآن على…')).not.toBeInTheDocument();
+    expect(screen.queryByText(/اختر الخدمة اللي يحتاجها طفلك/)).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'انضم كمتخصص' })).toBeInTheDocument();
   });
 
@@ -87,7 +87,7 @@ describe('Home page (NAB-123)', () => {
     render(await Home());
 
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
-    expect(screen.queryByText('متخصص موثّق على نبني')).not.toBeInTheDocument();
+    expect(screen.queryByText('متخصص موثّق على يَنبوع')).not.toBeInTheDocument();
     expect(screen.getByText('متخصص 1')).toBeInTheDocument();
     expect(screen.getByText('طلب تأسيس حقيقي')).toBeInTheDocument();
   });

@@ -65,7 +65,7 @@ export default function FeaturedEducators({ educators }: { educators: EducatorDi
             انضم كمتخصص
           </Typography>
           <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
-            نبني في بدايتها، ونرحب بالمتخصصين الأوائل. سجّل وأنشئ ملفك ليصلك أولياء الأمور.
+            يَنبوع في بدايته، ونرحّب بأول المعلمين والمختصين. سجّل وأنشئ ملفك، وخلّ الأهالي يوصلون لك.
           </Typography>
           <Button component={Link} href="/register?role=educator" variant="contained" size="large">
             سجّل كمتخصص
@@ -83,10 +83,10 @@ export default function FeaturedEducators({ educators }: { educators: EducatorDi
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: 6, flexWrap: 'wrap', gap: 2 }}>
           <Box>
             <Typography variant="h2" color="text.primary" gutterBottom>
-              متخصصون موثّقون على نبني
+              متخصصون موثّقون على يَنبوع
             </Typography>
             <Typography variant="body1" color="text.secondary">
-              تعرّف على بعض المتخصصين الذين راجع فريق نبني بياناتهم.
+              تعرّف على بعض المختصين اللي راجع فريق يَنبوع بياناتهم.
             </Typography>
           </Box>
           <Button component={Link} href="/educators" variant="outlined" size="large">
@@ -100,7 +100,7 @@ export default function FeaturedEducators({ educators }: { educators: EducatorDi
           <Box className="embla" ref={emblaRef} sx={{ overflow: 'hidden' }}>
             <Box className="embla__container" sx={{ display: 'flex', touchAction: 'pan-y', ml: -3 /* counter offset for RTL gap */ }}>
               {educators.map((educator) => {
-                const fullName = educator.full_name || 'متخصص نبني';
+                const fullName = educator.full_name || 'متخصص يَنبوع';
                 return (
                   <Box
                     key={educator.id}

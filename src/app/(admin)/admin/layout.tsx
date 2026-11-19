@@ -33,7 +33,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Stack direction={{ xs: 'column', md: 'row' }} spacing={{ xs: 1.5, md: 4 }} alignItems={{ md: 'center' }}>
             <Stack direction="row" spacing={2} alignItems="center">
               <Logo href="/admin" size="sm" />
-              <Typography variant="h6" fontWeight="bold" sx={{ whiteSpace: 'nowrap' }}>لوحة تحكم نبني</Typography>
+              <Typography variant="h6" fontWeight="bold" sx={{ whiteSpace: 'nowrap' }}>لوحة تحكم يَنبوع</Typography>
             </Stack>
             <AdminNav />
             <Box sx={{ flexGrow: 1 }} />

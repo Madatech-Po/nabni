@@ -9,7 +9,7 @@ export default function SuspendedNotice() {
       <Alert severity="warning" variant="outlined" sx={{ p: 3 }}>
         <AlertTitle sx={{ fontWeight: 'bold' }}>تم إيقاف حسابك</AlertTitle>
         لا يمكنك نشر طلبات جديدة أو تعديل طلباتك الحالية، ولا تظهر طلباتك للمتخصصين حالياً.
-        إذا كنت تعتقد أن هذا خطأ، تواصل مع فريق نبني.
+        إذا كنت تعتقد أن هذا خطأ، تواصل مع فريق يَنبوع.
         <Button component={Link} href="/contact" variant="contained" sx={{ display: 'block', width: 'fit-content', mt: 2 }}>
           تواصل معنا
         </Button>

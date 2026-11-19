@@ -143,7 +143,7 @@ describe('GlobalHeader (NAB-93)', () => {
       render(<GlobalHeader />);
       fireEvent.click(screen.getByRole('button', { name: 'القائمة' }));
       const menu = await screen.findByRole('navigation', { name: 'قائمة الموقع' });
-      fireEvent.click(within(menu).getByRole('link', { name: 'عن نبني' }));
+      fireEvent.click(within(menu).getByRole('link', { name: 'عن يَنبوع' }));
 
       await waitFor(() => expect(screen.queryByRole('navigation', { name: 'قائمة الموقع' })).not.toBeInTheDocument());
     });

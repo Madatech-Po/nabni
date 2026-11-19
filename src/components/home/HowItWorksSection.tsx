@@ -9,22 +9,22 @@ import { containerSx, type Tone } from '@/theme/tones';
 const STEPS = [
   {
     num: 1,
-    title: 'ابحث أو أنشئ طلبًا',
-    description: 'استعرض المتخصصين أو أنشئ طلباً يوضح احتياجات طفلك التعليمية.',
+    title: 'ابحث أو اطلب',
+    description: 'تصفّح المختصين، أو اكتب طلبًا يوضّح وش يحتاج طفلك.',
     icon: <Search size={36} />,
     tone: 'primary' as Tone,
   },
   {
     num: 2,
     title: 'استقبل العروض',
-    description: 'سيقوم المتخصصون المناسبون بإرسال عروضهم مع نبذة عن خبراتهم وأسعارهم.',
+    description: 'يوصلك من المختصين المناسبين عروض فيها خبرتهم وأسعارهم.',
     icon: <MessageSquare size={36} />,
     tone: 'tertiary' as Tone,
   },
   {
     num: 3,
-    title: 'اختر وابدأ التعلم',
-    description: 'اختر أفضل متخصص، وافتح بيانات التواصل لبدء رحلة التعلم.',
+    title: 'اختر وابدأ',
+    description: 'اختر العرض اللي يناسبكم، وتظهر لك بيانات التواصل مع المختص.',
     icon: <Handshake size={36} />,
     tone: 'secondary' as Tone,
   }
@@ -70,10 +70,10 @@ export default function HowItWorksSection() {
       <Container maxWidth="lg">
         <Box sx={{ textAlign: 'center', mb: 8 }}>
           <Typography variant="h2" color="text.primary" gutterBottom>
-            كيف تعمل منصة نبني؟
+            كيف يشتغل يَنبوع؟
           </Typography>
           <Typography variant="body1" color="text.secondary">
-            ابدأ رحلة طفلك التعليمية في ثلاث خطوات بسيطة.
+            ثلاث خطوات بسيطة، ويبدأ طفلك رحلته.
           </Typography>
         </Box>
 
@@ -153,7 +153,7 @@ export default function HowItWorksSection() {
 
         <Box sx={{ textAlign: 'center', mt: 8 }}>
           <Button component={Link} href="/register" variant="contained" size="large">
-            ابدأ الآن
+            ابدأ رحلة طفلك
           </Button>
         </Box>
       </Container>

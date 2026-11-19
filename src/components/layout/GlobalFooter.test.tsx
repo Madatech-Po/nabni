@@ -1,11 +1,28 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import GlobalFooter from './GlobalFooter';
+import GlobalFooter, { FOOTER_COLUMNS } from './GlobalFooter';
 
 describe('GlobalFooter', () => {
   it('shows the يَنبوع wordmark, linking home (NAB-145)', () => {
     render(<GlobalFooter />);
     expect(screen.getByRole('link', { name: 'يَنبوع' })).toHaveAttribute('href', '/');
     expect(screen.getByTestId('brand-logo')).toBeInTheDocument();
+  });
+});
+
+describe('GlobalFooter links and copy (NAB-146)', () => {
+  it('renders every link from FOOTER_COLUMNS', () => {
+    render(<GlobalFooter />);
+    for (const column of FOOTER_COLUMNS) {
+      for (const { href, label } of column.links) {
+        expect(screen.getByRole('link', { name: label })).toHaveAttribute('href', href);
+      }
+    }
+  });
+
+  it('names يَنبوع in the copyright and says nothing about Egypt', () => {
+    render(<GlobalFooter />);
+    expect(screen.getByText(/© \d{4} يَنبوع/)).toBeInTheDocument();
+    expect(document.body).not.toHaveTextContent('مصر');
   });
 });

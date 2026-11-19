@@ -36,10 +36,10 @@ export default function HeroSection() {
                 gutterBottom
                 sx={{ fontSize: { xs: '36px', md: '45px' }, lineHeight: { xs: '44px', md: '52px' } }}
               >
-                نبني... خطوة طفلك الأولى نحو التعلم.
+                يَنبوع… بداية رحلة طفلك مع التعلّم
               </Typography>
               <Typography variant="body1" color="text.secondary" paragraph sx={{ mb: 4, fontSize: { md: '18px' }, lineHeight: { md: '28px' } }}>
-                سواء كنت ولي أمر يبحث عن أفضل متخصص لطفله، أو متخصصًا تعليميًا يرغب في الوصول إلى المزيد من أولياء الأمور، فإن نبني تجمعكم في منصة واحدة سهلة وآمنة.
+                نوصلك بمعلمين ومختصين موثّقين في التأسيس والنطق وصعوبات التعلّم. اكتب وش يحتاج طفلك، واستقبل العروض، واختر اللي يناسبكم.
               </Typography>
 
               <Box component="form" role="search" onSubmit={handleSearch}>

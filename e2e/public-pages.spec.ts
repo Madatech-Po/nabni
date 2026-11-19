@@ -5,7 +5,7 @@ const pages: { path: string; heading: string | null }[] = [
   { path: '/', heading: null }, // the home hero has no fixed wording, any h1 will do
   { path: '/educators', heading: 'تصفح المعلمين' },
   { path: '/requests', heading: 'طلبات أولياء الأمور' },
-  { path: '/about', heading: 'عن منصة نبني' },
+  { path: '/about', heading: 'عن يَنبوع' },
   { path: '/faq', heading: 'الأسئلة الشائعة' },
   { path: '/contact', heading: 'تواصل معنا' },
   { path: '/login', heading: 'تسجيل الدخول' },

@@ -17,7 +17,7 @@ export const NAV_LINKS = [
   { href: '/educators', label: 'ابحث عن متخصص' },
   { href: '/requests', label: 'طلبات أولياء الأمور' },
   { href: '/register?role=educator', label: 'انضم كمتخصص', highlight: true, visitorsOnly: true },
-  { href: '/about', label: 'عن نبني' },
+  { href: '/about', label: 'عن يَنبوع' },
   { href: '/faq', label: 'الأسئلة الشائعة' },
 ] as const;
 

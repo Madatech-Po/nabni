@@ -18,10 +18,10 @@ export default function LatestRequests({ requests }: { requests: RequestFeedItem
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: 6, flexWrap: 'wrap', gap: 2 }}>
           <Box>
             <Typography variant="h2" color="text.primary" gutterBottom>
-              يبحث أولياء الأمور الآن عن...
+              الأهالي يدوّرون الآن على…
             </Typography>
             <Typography variant="body1" color="text.secondary">
-              استعرض أحدث الطلبات المنشورة. إذا كنت متخصصًا مناسبًا يمكنك تقديم عرض بعد إنشاء حساب.
+              أحدث الطلبات من الأسر. إذا كانت خبرتك تناسب أحدها، أنشئ حسابك وقدّم عرضك.
             </Typography>
           </Box>
           <Button component={Link} href="/requests" variant="outlined" size="large">

@@ -94,6 +94,6 @@ describe('TutorCard', () => {
   it('falls back to a generic name', () => {
     render(<TutorCard tutor={{ ...educator, full_name: '' }} />);
 
-    expect(screen.getByText('معلم نبني')).toBeInTheDocument();
+    expect(screen.getByText('معلم يَنبوع')).toBeInTheDocument();
   });
 });

@@ -1,6 +1,6 @@
 'use client';
 
-// NOT RENDERED (NAB-123): every review below is made up, and Nabni has no ratings yet. The home
+// NOT RENDERED (NAB-123): every review below is made up, and يَنبوع has no ratings yet. The home
 // page leaves this section out until the ratings feature exists; then feed it real reviews
 // instead of MOCK_REVIEWS and add it back to src/app/(public)/page.tsx.
 
@@ -41,7 +41,7 @@ const MOCK_REVIEWS = [
     name: 'مها حسن',
     location: 'المنصورة',
     rating: 5.0,
-    review: 'أنصح كل أم باستخدام نبني. فكرة طلب المعلمين رائعة جداً، تلقيت عدة عروض واخترت الأنسب لميزانيتي بكل راحة.',
+    review: 'أنصح كل أم باستخدام يَنبوع. فكرة طلب المعلمين رائعة جداً، تلقيت عدة عروض واخترت الأنسب لميزانيتي بكل راحة.',
     avatar: 'https://i.pravatar.cc/150?u=4'
   }
 ];
@@ -115,10 +115,10 @@ export default function TestimonialsSection() {
         <FadeInView>
           <Box sx={{ textAlign: 'center', mb: 8 }}>
             <Typography variant="h2" color="text.primary" gutterBottom>
-              ماذا يقول أولياء الأمور عن نبني؟
+              ماذا يقول أولياء الأمور عن يَنبوع؟
             </Typography>
             <Typography variant="h6" color="text.secondary" sx={{ maxWidth: 700, mx: 'auto' }}>
-              تعرف على تجارب أولياء الأمور الذين وجدوا المتخصص المناسب لأطفالهم عبر منصة نبني.
+              تعرف على تجارب أولياء الأمور الذين وجدوا المتخصص المناسب لأطفالهم عبر يَنبوع.
             </Typography>
           </Box>
         </FadeInView>

@@ -7,9 +7,9 @@ import { test, expect, type Page } from '@playwright/test';
 const MOCK_TEXT = [
   'قام بمساعدة',
   'متوسط التقييم',
-  'ماذا يقول أولياء الأمور عن نبني',
+  'ماذا يقول أولياء الأمور عن يَنبوع',
   'وجدت معلمة تأسيس رائعة لابنتي',
-  'أنصح كل أم باستخدام نبني',
+  'أنصح كل أم باستخدام يَنبوع',
   'منهج نور البيان',
   'نحتاج لمعلم رياضيات للتدريس الحضوري بمعدل حصتين أسبوعياً',
   'ابنتي تعاني من تأخر في النطق وتحتاج لجلسات تخاطب متخصصة في المنزل',
@@ -33,7 +33,7 @@ test('has no testimonials section', async ({ page }) => {
 });
 
 test('the stats section shows real counts or is hidden', async ({ page }) => {
-  const stats = page.getByRole('region', { name: 'نبني بالأرقام' });
+  const stats = page.getByRole('region', { name: 'يَنبوع بالأرقام' });
   if ((await stats.count()) === 0) return; // no numbers (or all zero): hidden, as intended
 
   // No blacklist of the old mock values: a real count can legitimately be 850. The old

@@ -44,10 +44,10 @@ export default function CategoriesSection({ categories }: { categories: ServiceC
         {/* Section Header */}
         <Box sx={{ textAlign: 'center', mb: 8 }}>
           <Typography variant="h2" color="text.primary" gutterBottom>
-            اكتشف الخدمات التعليمية المناسبة لطفلك
+            اختر الخدمة اللي يحتاجها طفلك
           </Typography>
           <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 700, mx: 'auto' }}>
-            اختر نوع الخدمة التعليمية التي يحتاجها طفلك واستعرض أفضل المتخصصين في كل مجال.
+            من التأسيس إلى النطق وتعديل السلوك، تصفّح المختصين الموثّقين في كل مجال.
           </Typography>
         </Box>
 

@@ -45,7 +45,7 @@ describe('FeaturedEducators (NAB-123)', () => {
   it('shows the real educators it is given, with their details', () => {
     render(<FeaturedEducators educators={three} />);
 
-    expect(screen.getByRole('heading', { name: 'متخصصون موثّقون على نبني' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'متخصصون موثّقون على يَنبوع' })).toBeInTheDocument();
     expect(screen.getByText('منى علي')).toBeInTheDocument();
     expect(screen.getByText('الجيزة')).toBeInTheDocument();
     expect(screen.getByText('4 سنوات خبرة')).toBeInTheDocument();
