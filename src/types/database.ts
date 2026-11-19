@@ -59,7 +59,35 @@ export type Database = {
   __InternalSupabase: { PostgrestVersion: '14.15' };
   public: {
     Tables: {
-      governorates: Lookup;
+      // NAB-155: Gulf countries. Readable by everyone (inactive rows too, so existing rows keep
+      // their names); pickers must filter is_active. No client writes.
+      countries: {
+        Row: {
+          id: number;
+          code: string;
+          name_ar: string;
+          name_en: string;
+          currency_code: string;
+          currency_symbol_ar: string;
+          timezone: string;
+          dial_code: string;
+          is_active: boolean;
+          sort_order: number;
+          created_at: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      // Egyptian governorates are inactive since NAB-155 (still readable for existing rows).
+      governorates: {
+        Row: Lookup['Row'] & { country_id: number; sort_order: number };
+        Insert: never;
+        Update: never;
+        Relationships: [
+          { foreignKeyName: 'governorates_country_id_fkey'; columns: ['country_id']; isOneToOne: false; referencedRelation: 'countries'; referencedColumns: ['id'] },
+        ];
+      };
       cities: {
         Row: Lookup['Row'] & { governorate_id: number };
         Insert: Lookup['Insert'] & { governorate_id: number };
@@ -90,6 +118,9 @@ export type Database = {
           city: string | null;
           is_active: boolean;
           onboarding_completed: boolean;
+          /** NAB-155: the user's country and IANA timezone; NULL until they set them. */
+          country_id: number | null;
+          timezone: string | null;
           created_at: string;
           updated_at: string;
         };
@@ -102,9 +133,13 @@ export type Database = {
           governorate_id?: number | null;
           city?: string | null;
           onboarding_completed?: boolean;
+          country_id?: number | null;
+          /** Must be a valid IANA name (profiles_timezone_valid). */
+          timezone?: string | null;
         };
         Relationships: [
           { foreignKeyName: 'profiles_governorate_id_fkey'; columns: ['governorate_id']; isOneToOne: false; referencedRelation: 'governorates'; referencedColumns: ['id'] },
+          { foreignKeyName: 'profiles_country_id_fkey'; columns: ['country_id']; isOneToOne: false; referencedRelation: 'countries'; referencedColumns: ['id'] },
         ];
       };
       educators: {
@@ -184,6 +219,10 @@ export type Database = {
           budget: number | null;
           pricing_unit_id: number | null;
           status: RequestStatus;
+          /** NAB-155: set by the DB from governorate_id; not client-writable. */
+          country_id: number;
+          /** ISO 4217 currency of `budget`, from the request's country; not client-writable. */
+          currency_code: string;
           created_at: string;
           updated_at: string;
         };
@@ -212,6 +251,7 @@ export type Database = {
           { foreignKeyName: 'requests_governorate_id_fkey'; columns: ['governorate_id']; isOneToOne: false; referencedRelation: 'governorates'; referencedColumns: ['id'] },
           { foreignKeyName: 'requests_pricing_unit_id_fkey'; columns: ['pricing_unit_id']; isOneToOne: false; referencedRelation: 'pricing_units'; referencedColumns: ['id'] },
           { foreignKeyName: 'requests_parent_id_fkey'; columns: ['parent_id']; isOneToOne: false; referencedRelation: 'profiles'; referencedColumns: ['id'] },
+          { foreignKeyName: 'requests_country_id_fkey'; columns: ['country_id']; isOneToOne: false; referencedRelation: 'countries'; referencedColumns: ['id'] },
         ];
       };
       offers: {
@@ -225,6 +265,8 @@ export type Database = {
           start_date: string | null;
           notes: string | null;
           status: OfferStatus;
+          /** NAB-155: currency of `price`, copied from the request at insert and frozen. */
+          currency_code: string;
           created_at: string;
           updated_at: string;
         };
@@ -327,6 +369,8 @@ export type Database = {
           level_ids: number[];
           location_governorate_ids: number[];
           created_at: string | null;
+          /** NAB-155: country of the educator's governorate. */
+          country_id: number | null;
         };
         Relationships: [];
       };

@@ -35,6 +35,7 @@ const educator: EducatorDirectoryItem = {
   level_ids: [],
   location_governorate_ids: [],
   created_at: null,
+  country_id: null,
   subjects: [
     { id: 4, name_ar: 'تأسيس عربي' },
     { id: 5, name_ar: 'تأسيس إنجليزي' },

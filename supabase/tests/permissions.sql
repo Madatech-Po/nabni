@@ -1468,4 +1468,202 @@ BEGIN
   RAISE NOTICE 'NAB-123 public home stats checks passed.';
 END $$;
 
+
+-- ---------- NAB-155: Gulf countries, regions, currency on requests and offers ----------
+DO $$
+DECLARE
+  gc_parent_uid    uuid := gen_random_uuid();
+  gc_parent2_uid   uuid := gen_random_uuid();
+  gc_educator_uid  uuid := gen_random_uuid();
+  gc_educator2_uid uuid := gen_random_uuid();
+  gc_admin_uid     uuid := gen_random_uuid();
+  gc_edu_id        uuid;
+  gc_req           uuid;
+  gc_req_eg        uuid;
+  gc_req_spoof     uuid;
+  gc_offer         uuid;
+  sa_id            smallint := (SELECT id FROM public.countries WHERE code = 'SA');
+  ae_id            smallint := (SELECT id FROM public.countries WHERE code = 'AE');
+  eg_id            smallint := (SELECT id FROM public.countries WHERE code = 'EG');
+  riyadh           smallint;
+  dubai            smallint;
+  eg_gov           smallint;
+  service_id       smallint := (SELECT min(id) FROM public.service_categories);
+  place_id         smallint := (SELECT min(id) FROM public.teaching_places);
+  unit_id          smallint := (SELECT min(id) FROM public.pricing_units);
+  n                int;
+BEGIN
+  SELECT id INTO riyadh FROM public.governorates WHERE country_id = sa_id AND name_ar = 'الرياض';
+  SELECT id INTO dubai  FROM public.governorates WHERE country_id = ae_id AND name_ar = 'دبي';
+  SELECT min(id) INTO eg_gov FROM public.governorates WHERE country_id = eg_id;
+
+  INSERT INTO auth.users (id, instance_id, aud, role, email, raw_user_meta_data, created_at, updated_at) VALUES
+    (gc_parent_uid,    '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'perm-gc-parent@example.invalid',
+     '{"full_name":"GC Parent","role":"parent"}', now(), now()),
+    (gc_parent2_uid,   '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'perm-gc-parent2@example.invalid',
+     '{"full_name":"GC Parent Two","role":"parent"}', now(), now()),
+    (gc_educator_uid,  '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'perm-gc-educator@example.invalid',
+     '{"full_name":"GC Educator","role":"educator"}', now(), now()),
+    (gc_educator2_uid, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'perm-gc-educator2@example.invalid',
+     '{"full_name":"GC Educator Two","role":"educator"}', now(), now()),
+    (gc_admin_uid,     '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'perm-gc-admin@example.invalid',
+     '{"full_name":"GC Admin","role":"parent"}', now(), now());
+  UPDATE public.profiles SET role = 'admin' WHERE id = gc_admin_uid;
+
+  -- Seed sanity
+  PERFORM pg_temp.check((SELECT count(*) FROM public.countries WHERE is_active) = 6
+      AND (SELECT NOT is_active FROM public.countries WHERE code = 'EG'),
+    'six Gulf countries are active, Egypt is inactive');
+  PERFORM pg_temp.check(NOT EXISTS (SELECT 1 FROM public.governorates WHERE country_id = eg_id AND is_active),
+    'every Egyptian governorate is inactive');
+  PERFORM pg_temp.check(riyadh IS NOT NULL AND dubai IS NOT NULL
+      AND (SELECT is_active FROM public.governorates WHERE id = riyadh),
+    'Gulf regions are seeded as active governorates');
+
+  -- ---------- Lookups: readable by everyone, writable by nobody ----------
+  PERFORM pg_temp.act_as(NULL);
+  PERFORM pg_temp.check((SELECT count(*) FROM public.countries) = 7,
+    'anon reads every country (pickers filter is_active in the app)');
+  PERFORM pg_temp.check((SELECT name_ar FROM public.governorates WHERE id = eg_gov) IS NOT NULL,
+    'anon still reads the name of an inactive (Egyptian) governorate for existing rows');
+  PERFORM pg_temp.check(pg_temp.denied($q$INSERT INTO public.countries (code, name_ar, name_en, currency_code, currency_symbol_ar, timezone, dial_code)
+      VALUES ('JO', 'الأردن', 'Jordan', 'JOD', 'د.أ', 'Asia/Amman', '+962')$q$),
+    'anon cannot add a country');
+  PERFORM pg_temp.check(pg_temp.denied($q$INSERT INTO public.governorates (country_id, name_ar, name_en) VALUES (1, 'x-anon', 'x-anon')$q$),
+    'anon cannot add a governorate');
+
+  PERFORM pg_temp.act_as(gc_parent_uid);
+  PERFORM pg_temp.check(pg_temp.denied($q$UPDATE public.countries SET is_active = true WHERE code = 'EG'$q$),
+    'a parent cannot re-activate Egypt');
+  PERFORM pg_temp.act_as(gc_admin_uid);
+  PERFORM pg_temp.check(pg_temp.denied($q$DELETE FROM public.countries WHERE code = 'OM'$q$),
+    'an admin cannot delete a country through the API either');
+  PERFORM pg_temp.check(pg_temp.denied($q$INSERT INTO public.governorates (country_id, name_ar, name_en) VALUES (1, 'x-admin', 'x-admin')$q$),
+    'an admin cannot add a governorate through the API');
+  RESET ROLE;
+  PERFORM pg_temp.check((SELECT is_active FROM public.countries WHERE code = 'EG') = false
+      AND EXISTS (SELECT 1 FROM public.countries WHERE code = 'OM'),
+    'countries are unchanged after the refused writes');
+
+  -- ---------- Profiles: own country + timezone ----------
+  PERFORM pg_temp.act_as(gc_parent_uid);
+  UPDATE public.profiles SET country_id = sa_id, timezone = 'Asia/Riyadh' WHERE id = gc_parent_uid;
+  PERFORM pg_temp.check((SELECT country_id = sa_id AND timezone = 'Asia/Riyadh' FROM public.profiles WHERE id = gc_parent_uid),
+    'a parent sets their own country and timezone');
+  PERFORM pg_temp.check(pg_temp.fails_with($q$UPDATE public.profiles SET timezone = 'Mars/Olympus' WHERE id = auth.uid()$q$, '23514'),
+    'an unknown timezone is rejected');
+  UPDATE public.profiles SET country_id = ae_id, timezone = 'Asia/Dubai' WHERE id = gc_parent2_uid;
+  GET DIAGNOSTICS n = ROW_COUNT;
+  PERFORM pg_temp.check(n = 0, 'a parent cannot set another user''s country/timezone');
+  PERFORM pg_temp.act_as(gc_educator_uid);
+  UPDATE public.profiles SET country_id = eg_id, timezone = 'Africa/Cairo' WHERE id = gc_educator_uid;
+  PERFORM pg_temp.check((SELECT timezone FROM public.profiles WHERE id = gc_educator_uid) = 'Africa/Cairo',
+    'an educator sets their own country and timezone');
+  UPDATE public.profiles SET timezone = 'Asia/Dubai' WHERE id = gc_parent_uid;
+  GET DIAGNOSTICS n = ROW_COUNT;
+  PERFORM pg_temp.check(n = 0, 'an educator cannot change a parent''s timezone');
+  PERFORM pg_temp.act_as(NULL);
+  PERFORM pg_temp.check(pg_temp.denied(format($q$UPDATE public.profiles SET timezone = 'Asia/Dubai' WHERE id = %L$q$, gc_parent_uid)),
+    'anon cannot set a timezone');
+  RESET ROLE;
+  PERFORM pg_temp.check((SELECT country_id IS NULL AND timezone IS NULL FROM public.profiles WHERE id = gc_parent2_uid)
+      AND (SELECT timezone FROM public.profiles WHERE id = gc_parent_uid) = 'Asia/Riyadh',
+    'other users'' country/timezone are untouched');
+
+  -- ---------- Requests: country + currency come from the governorate ----------
+  PERFORM pg_temp.act_as(gc_parent_uid);
+  PERFORM pg_temp.check(pg_temp.denied(format(
+      $q$INSERT INTO public.requests (parent_id, service_category_id, teaching_place_id, governorate_id, student_age, description, country_id)
+         VALUES (%L, %s, %s, %s, 9, %L, %s)$q$, gc_parent_uid, service_id, place_id, riyadh, 'gc spoof ' || repeat('x', 60), eg_id)),
+    'a parent cannot send requests.country_id');
+  PERFORM pg_temp.check(pg_temp.denied(format(
+      $q$INSERT INTO public.requests (parent_id, service_category_id, teaching_place_id, governorate_id, student_age, description, currency_code)
+         VALUES (%L, %s, %s, %s, 9, %L, 'USD')$q$, gc_parent_uid, service_id, place_id, riyadh, 'gc spoof ' || repeat('x', 60))),
+    'a parent cannot send requests.currency_code');
+
+  INSERT INTO public.requests (parent_id, service_category_id, teaching_place_id, governorate_id, student_age, description, budget, pricing_unit_id)
+    VALUES (gc_parent_uid, service_id, place_id, riyadh, 9, 'gc riyadh request ' || repeat('x', 60), 150, unit_id)
+    RETURNING id INTO gc_req;
+  PERFORM pg_temp.check((SELECT country_id = sa_id AND currency_code = 'SAR' FROM public.requests WHERE id = gc_req),
+    'a Riyadh request is in Saudi Arabia, budget in SAR');
+  PERFORM pg_temp.check(pg_temp.denied(format($q$UPDATE public.requests SET currency_code = 'USD' WHERE id = %L$q$, gc_req)),
+    'a parent cannot change a request''s currency');
+  PERFORM pg_temp.check(pg_temp.denied(format($q$UPDATE public.requests SET country_id = %s WHERE id = %L$q$, eg_id, gc_req)),
+    'a parent cannot change a request''s country directly');
+
+  INSERT INTO public.requests (parent_id, service_category_id, teaching_place_id, governorate_id, student_age, description)
+    VALUES (gc_parent_uid, service_id, place_id, eg_gov, 9, 'gc egypt request ' || repeat('x', 60))
+    RETURNING id INTO gc_req_eg;
+  PERFORM pg_temp.check((SELECT country_id = eg_id AND currency_code = 'EGP' FROM public.requests WHERE id = gc_req_eg),
+    'a request in an Egyptian governorate is in Egypt, budget in EGP');
+
+  PERFORM pg_temp.act_as(NULL);
+  PERFORM pg_temp.check((SELECT currency_code FROM public.requests WHERE id = gc_req) = 'SAR'
+      AND (SELECT country_id FROM public.requests WHERE id = gc_req) = sa_id,
+    'anon reads country and currency on the public requests feed');
+
+  -- A privileged path (SECURITY DEFINER / service role) cannot store a mismatch either
+  RESET ROLE;
+  INSERT INTO public.requests (parent_id, service_category_id, teaching_place_id, governorate_id, student_age, description, country_id, currency_code)
+    VALUES (gc_parent_uid, service_id, place_id, dubai, 9, 'gc privileged spoof ' || repeat('x', 60), eg_id, 'USD')
+    RETURNING id INTO gc_req_spoof;
+  PERFORM pg_temp.check((SELECT country_id = ae_id AND currency_code = 'AED' FROM public.requests WHERE id = gc_req_spoof),
+    'a mismatched country/currency from a privileged insert is overwritten from the governorate');
+  UPDATE public.requests SET currency_code = 'USD', country_id = eg_id WHERE id = gc_req_spoof;
+  PERFORM pg_temp.check((SELECT country_id = ae_id AND currency_code = 'AED' FROM public.requests WHERE id = gc_req_spoof),
+    'a mismatched country/currency from a privileged update is overwritten too');
+
+  -- ---------- Offers copy the request's currency ----------
+  PERFORM pg_temp.act_as(gc_educator_uid);
+  INSERT INTO public.educators (user_id, full_name, phone, governorate_id, bio, experience_years, gender)
+    VALUES (gc_educator_uid, 'GC Educator', '01099990005', eg_gov, 'bio', 5, 'female') RETURNING id INTO gc_edu_id;
+  PERFORM pg_temp.act_as(gc_admin_uid);
+  PERFORM public.set_educator_verification(gc_edu_id, 'verified');
+
+  PERFORM pg_temp.act_as(gc_educator_uid);
+  PERFORM pg_temp.check(pg_temp.denied(format(
+      $q$INSERT INTO public.offers (request_id, educator_id, price, pricing_unit_id, schedule, currency_code)
+         VALUES (%L, %L, 200, %s, 'Any day', 'EGP')$q$, gc_req, gc_edu_id, unit_id)),
+    'an educator cannot send offers.currency_code');
+  INSERT INTO public.offers (request_id, educator_id, price, pricing_unit_id, schedule)
+    VALUES (gc_req, gc_edu_id, 200, unit_id, 'Any day') RETURNING id INTO gc_offer;
+  PERFORM pg_temp.check((SELECT currency_code FROM public.offers WHERE id = gc_offer) = 'SAR',
+    'an offer on a Saudi request is priced in SAR');
+  PERFORM pg_temp.check(pg_temp.denied(format($q$UPDATE public.offers SET currency_code = 'EGP' WHERE id = %L$q$, gc_offer)),
+    'an educator cannot change an offer''s currency');
+  UPDATE public.offers SET price = 220 WHERE id = gc_offer;
+  PERFORM pg_temp.check((SELECT price = 220 AND currency_code = 'SAR' FROM public.offers WHERE id = gc_offer),
+    'editing the price keeps the offer''s currency');
+
+  PERFORM pg_temp.act_as(gc_educator2_uid);
+  PERFORM pg_temp.check(pg_temp.denied(format($q$UPDATE public.offers SET currency_code = 'EGP' WHERE id = %L$q$, gc_offer)),
+    'another educator cannot change the offer''s currency');
+
+  PERFORM pg_temp.act_as(gc_parent_uid);
+  PERFORM pg_temp.check((SELECT currency_code FROM public.offers WHERE id = gc_offer) = 'SAR',
+    'the parent sees the offer''s currency');
+  UPDATE public.requests SET governorate_id = dubai WHERE id = gc_req;
+  PERFORM pg_temp.check((SELECT country_id = ae_id AND currency_code = 'AED' FROM public.requests WHERE id = gc_req),
+    'moving the request to Dubai moves it to the UAE / AED');
+  PERFORM pg_temp.check((SELECT currency_code FROM public.offers WHERE id = gc_offer) = 'SAR',
+    'an existing offer keeps the currency it was quoted in');
+
+  RESET ROLE;
+  UPDATE public.offers SET currency_code = 'USD' WHERE id = gc_offer;
+  PERFORM pg_temp.check((SELECT currency_code FROM public.offers WHERE id = gc_offer) = 'SAR',
+    'a privileged update cannot rewrite an offer''s currency');
+
+  -- accept_offer still works with the new columns
+  PERFORM pg_temp.act_as(gc_parent_uid);
+  PERFORM pg_temp.check(public.accept_offer(gc_offer) = 'accepted', 'accept_offer still works');
+
+  -- educator_directory exposes the educator's country
+  PERFORM pg_temp.act_as(NULL);
+  PERFORM pg_temp.check((SELECT country_id FROM public.educator_directory WHERE id = gc_edu_id) = eg_id,
+    'educator_directory shows the educator''s country');
+
+  RESET ROLE;
+  RAISE NOTICE 'NAB-155 Gulf countries and currency checks passed.';
+END $$;
+
 ROLLBACK;

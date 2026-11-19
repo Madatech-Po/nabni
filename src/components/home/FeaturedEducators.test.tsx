@@ -24,6 +24,7 @@ function educator(id: string, overrides: Partial<EducatorDirectoryItem> = {}): E
     level_ids: [],
     location_governorate_ids: [],
     created_at: null,
+    country_id: null,
     subjects: [],
     ...overrides,
   };
