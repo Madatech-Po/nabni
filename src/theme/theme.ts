@@ -1,52 +1,175 @@
-import { createTheme } from '@mui/material/styles';
+import { createTheme, type PaletteOptions, type Theme, type ThemeOptions } from '@mui/material/styles';
+import { m3Dark, m3Light, type M3Scheme } from './tokens';
 
-const theme = createTheme({
-  direction: 'rtl',
-  palette: {
-    mode: 'light',
-    primary: {
-      main: '#0d9488', // Teal-600
-      // Light tints for chip and button backgrounds (sx: 'primary.50' / 'primary.100', NAB-116).
-      // MUI keeps these extra shades when it builds the palette.
-      50: '#f0fdfa', // Teal-50
-      100: '#ccfbf1', // Teal-100
-    },
-    secondary: {
-      main: '#f59e0b', // Amber-500
-    },
+// يَنبوع — Material Design 3 theme (docs/design-system/README.md, v2).
+// Every M3 colour role is on the palette under `palette.m3` (camelCase), so components write
+// sx={{ bgcolor: 'm3.primaryContainer', color: 'm3.onPrimaryContainer' }} and look right in both modes.
+
+declare module '@mui/material/styles' {
+  interface Palette {
+    m3: M3Scheme;
+    tertiary: Palette['primary'];
+  }
+  interface PaletteOptions {
+    m3?: M3Scheme;
+    tertiary?: PaletteOptions['primary'];
+  }
+}
+
+declare module '@mui/material/Button' {
+  interface ButtonPropsColorOverrides {
+    tertiary: true;
+  }
+}
+declare module '@mui/material/Chip' {
+  interface ChipPropsColorOverrides {
+    tertiary: true;
+  }
+}
+declare module '@mui/material/IconButton' {
+  interface IconButtonPropsColorOverrides {
+    tertiary: true;
+  }
+}
+declare module '@mui/material/Fab' {
+  interface FabPropsColorOverrides {
+    tertiary: true;
+  }
+}
+
+export type ColorMode = 'light' | 'dark';
+
+export const schemes: Record<ColorMode, M3Scheme> = { light: m3Light, dark: m3Dark };
+
+/** The MUI palette for one M3 scheme. */
+export function paletteFor(mode: ColorMode): PaletteOptions {
+  const m3 = schemes[mode];
+  // M3 has no light/dark variants; containers stand in for the shades MUI expects.
+  const color = (main: string, contrastText: string, container: string) => ({
+    main,
+    contrastText,
+    light: mode === 'light' ? container : main,
+    dark: mode === 'light' ? main : container,
+  });
+  return {
+    mode,
+    primary: color(m3.primary, m3.onPrimary, m3.primaryContainer),
+    secondary: color(m3.secondary, m3.onSecondary, m3.secondaryContainer),
+    tertiary: color(m3.tertiary, m3.onTertiary, m3.tertiaryContainer),
+    error: color(m3.error, m3.onError, m3.errorContainer),
     background: {
-      default: '#F9FAFB', // Light gray background
-      paper: '#FFFFFF',
+      default: m3.surface,
+      paper: mode === 'light' ? m3.surfaceContainerLowest : m3.surfaceContainer,
     },
-  },
+    text: {
+      primary: m3.onSurface,
+      secondary: m3.onSurfaceVariant,
+    },
+    divider: m3.outlineVariant,
+    m3: { ...m3 },
+  };
+}
+
+/** The palette a style override should read: CSS variables under the CSS-vars provider, plain values otherwise. */
+export function palette(theme: Theme): Theme['palette'] {
+  return ((theme as Theme & { vars?: { palette: Theme['palette'] } }).vars ?? theme).palette;
+}
+
+const fontFamily = 'var(--font-ui), "Cairo", "Helvetica Neue", Arial, sans-serif';
+
+export const sharedThemeOptions: Omit<ThemeOptions, 'palette'> = {
+  direction: 'rtl',
   typography: {
-    fontFamily: '"Cairo", "Roboto", "Helvetica", "Arial", sans-serif',
-    button: {
-      textTransform: 'none',
-      fontWeight: 600,
-    },
+    fontFamily,
+    // M3 type scale (README §3.2 / §6)
+    h1: { fontSize: '32px', lineHeight: '40px', fontWeight: 700 }, // Headline Large
+    h2: { fontSize: '28px', lineHeight: '36px', fontWeight: 700 }, // Headline Medium
+    h3: { fontSize: '24px', lineHeight: '32px', fontWeight: 700 }, // Headline Small
+    h4: { fontSize: '22px', lineHeight: '28px', fontWeight: 700 }, // Title Large
+    h5: { fontSize: '16px', lineHeight: '24px', fontWeight: 600 }, // Title Medium
+    h6: { fontSize: '14px', lineHeight: '20px', fontWeight: 600 }, // Title Small
+    body1: { fontSize: '16px', lineHeight: '24px', fontWeight: 400 }, // Body Large
+    body2: { fontSize: '14px', lineHeight: '20px', fontWeight: 400 }, // Body Medium
+    caption: { fontSize: '12px', lineHeight: '16px', fontWeight: 400 }, // Body Small
+    button: { fontSize: '14px', lineHeight: '20px', fontWeight: 700, textTransform: 'none' }, // Label Large
+    overline: { fontSize: '12px', lineHeight: '16px', fontWeight: 600 }, // Label Medium
   },
   shape: {
-    borderRadius: 8,
+    borderRadius: 12, // M3 Medium
   },
   components: {
     MuiButton: {
+      defaultProps: { disableElevation: true },
       styleOverrides: {
         root: {
-          borderRadius: 8,
+          borderRadius: 999, // M3 Full
+          textTransform: 'none',
+          fontWeight: 700,
+          padding: '10px 24px',
           boxShadow: 'none',
+          '&:hover': { boxShadow: 'none' },
         },
+        sizeSmall: { padding: '6px 16px' },
+        sizeLarge: { padding: '12px 32px' },
       },
     },
     MuiCard: {
+      defaultProps: { elevation: 0 },
       styleOverrides: {
-        root: {
-          borderRadius: 12,
-          boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
-        },
+        // M3 tonal surfaces: an outlined card, no heavy drop shadow.
+        root: ({ theme }) => ({
+          borderRadius: 12, // M3 Medium
+          boxShadow: 'none',
+          border: `1px solid ${palette(theme).m3.outlineVariant}`,
+          backgroundColor: palette(theme).background.paper,
+        }),
+      },
+    },
+    MuiPaper: {
+      styleOverrides: {
+        root: { backgroundImage: 'none' },
+      },
+    },
+    MuiChip: {
+      styleOverrides: {
+        root: { borderRadius: 8 }, // M3 Small
+      },
+    },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: { borderRadius: 8 }, // M3 Small
+      },
+    },
+    MuiTextField: {
+      defaultProps: { variant: 'outlined' },
+    },
+    MuiDialog: {
+      styleOverrides: {
+        paper: ({ theme }) => ({
+          borderRadius: 28, // M3 Extra Large
+          backgroundColor: palette(theme).m3.surfaceContainerHigh,
+        }),
+      },
+    },
+    MuiFab: {
+      styleOverrides: {
+        root: { borderRadius: 16, boxShadow: 'none' }, // M3 Large
+      },
+    },
+    MuiAppBar: {
+      defaultProps: { elevation: 0, color: 'inherit' },
+      styleOverrides: {
+        root: ({ theme }) => ({
+          backgroundColor: palette(theme).m3.surfaceContainer,
+          color: palette(theme).m3.onSurface,
+          boxShadow: 'none',
+        }),
       },
     },
   },
-});
+};
 
-export default theme;
+export const lightTheme = createTheme({ ...sharedThemeOptions, palette: paletteFor('light') });
+export const darkTheme = createTheme({ ...sharedThemeOptions, palette: paletteFor('dark') });
+
+export default lightTheme;

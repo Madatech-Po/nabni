@@ -80,7 +80,7 @@ export default function GlobalHeader({ signedIn = false, notifications }: { sign
                   component={Link}
                   href={link.href}
                   startIcon={capIcon}
-                  sx={{ color: 'primary.main', fontWeight: 'bold', bgcolor: 'primary.50', px: 2, borderRadius: 4, '&:hover': { bgcolor: 'primary.100' } }}
+                  sx={{ color: 'm3.onPrimaryContainer', fontWeight: 'bold', bgcolor: 'm3.primaryContainer', px: 2, '&:hover': { bgcolor: 'm3.primaryContainer', filter: 'brightness(0.96)' } }}
                 >
                   {link.label}
                 </Button>

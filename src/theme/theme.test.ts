@@ -1,12 +1,99 @@
 import { describe, expect, it } from 'vitest';
-import theme from './theme';
+import tokens from '../../docs/design-system/tokens.json';
+import theme, { darkTheme, lightTheme, paletteFor } from './theme';
+import { m3Dark, m3Light } from './tokens';
 
-describe('theme palette (NAB-116)', () => {
-  it('has the light primary shades used for tinted backgrounds', () => {
-    // sx values like bgcolor: 'primary.50' resolve to theme.palette.primary[50].
-    const primary = theme.palette.primary as typeof theme.palette.primary & Record<50 | 100, string>;
-    expect(primary[50]).toMatch(/^#[0-9a-f]{6}$/i);
-    expect(primary[100]).toMatch(/^#[0-9a-f]{6}$/i);
-    expect(primary.main).toBe('#0d9488');
+const camel = (name: string) => name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
+
+describe('M3 colour roles (NAB-142)', () => {
+  it.each(tokens.color.tokens.map((t) => [t.name, t.value] as const))('%s matches the design tokens', (name, value) => {
+    const key = camel(name) as keyof typeof m3Light;
+    expect(m3Light[key]).toBe(value.light);
+    expect(m3Dark[key]).toBe(value.dark);
+  });
+
+  it('exposes every role on palette.m3 in both modes', () => {
+    expect(lightTheme.palette.m3).toEqual(m3Light);
+    expect(darkTheme.palette.m3).toEqual(m3Dark);
+  });
+
+  it.each([
+    ['light', lightTheme, m3Light],
+    ['dark', darkTheme, m3Dark],
+  ] as const)('maps the %s scheme onto the MUI palette', (mode, t, m3) => {
+    expect(t.palette.mode).toBe(mode);
+    expect(t.palette.primary.main).toBe(m3.primary);
+    expect(t.palette.primary.contrastText).toBe(m3.onPrimary);
+    expect(t.palette.secondary.main).toBe(m3.secondary);
+    expect(t.palette.secondary.contrastText).toBe(m3.onSecondary);
+    expect(t.palette.tertiary.main).toBe(m3.tertiary);
+    expect(t.palette.tertiary.contrastText).toBe(m3.onTertiary);
+    expect(t.palette.error.main).toBe(m3.error);
+    expect(t.palette.error.contrastText).toBe(m3.onError);
+    expect(t.palette.background.default).toBe(m3.surface);
+    expect(t.palette.text.primary).toBe(m3.onSurface);
+    expect(t.palette.text.secondary).toBe(m3.onSurfaceVariant);
+    expect(t.palette.divider).toBe(m3.outlineVariant);
+  });
+
+  it('puts paper on surface-container-lowest (light) and surface-container (dark)', () => {
+    expect(lightTheme.palette.background.paper).toBe(m3Light.surfaceContainerLowest);
+    expect(darkTheme.palette.background.paper).toBe(m3Dark.surfaceContainer);
+  });
+
+  it('drops the old primary.50/100 tints (NAB-116)', () => {
+    const primary = paletteFor('light').primary as Record<string, unknown>;
+    expect(primary[50]).toBeUndefined();
+    expect(primary[100]).toBeUndefined();
+  });
+
+  it('defaults to the light theme, right to left', () => {
+    expect(theme).toBe(lightTheme);
+    expect(theme.direction).toBe('rtl');
+  });
+});
+
+describe('M3 type scale and shapes (NAB-142)', () => {
+  it('uses the README type scale', () => {
+    const { typography } = lightTheme;
+    expect(typography.fontFamily).toContain('var(--font-ui)');
+    const scale = {
+      h1: ['32px', '40px', 700],
+      h2: ['28px', '36px', 700],
+      h3: ['24px', '32px', 700],
+      h4: ['22px', '28px', 700],
+      h5: ['16px', '24px', 600],
+      h6: ['14px', '20px', 600],
+      body1: ['16px', '24px', 400],
+      body2: ['14px', '20px', 400],
+      caption: ['12px', '16px', 400],
+      button: ['14px', '20px', 700],
+      overline: ['12px', '16px', 600],
+    } as const;
+    for (const [variant, [fontSize, lineHeight, fontWeight]] of Object.entries(scale)) {
+      expect(typography[variant as keyof typeof scale]).toMatchObject({ fontSize, lineHeight, fontWeight });
+    }
+    expect(typography.button.textTransform).toBe('none');
+  });
+
+  it('applies the M3 shape scale to components', () => {
+    const c = lightTheme.components!;
+    expect(lightTheme.shape.borderRadius).toBe(12);
+    expect(c.MuiButton?.styleOverrides?.root).toMatchObject({
+      borderRadius: 999,
+      textTransform: 'none',
+      fontWeight: 700,
+      padding: '10px 24px',
+      boxShadow: 'none',
+    });
+    expect(c.MuiChip?.styleOverrides?.root).toMatchObject({ borderRadius: 8 });
+    expect(c.MuiOutlinedInput?.styleOverrides?.root).toMatchObject({ borderRadius: 8 });
+    expect(c.MuiFab?.styleOverrides?.root).toMatchObject({ borderRadius: 16 });
+    const card = c.MuiCard?.styleOverrides?.root as (p: { theme: typeof lightTheme }) => Record<string, unknown>;
+    expect(card({ theme: lightTheme })).toMatchObject({ borderRadius: 12, boxShadow: 'none' });
+    const dialog = c.MuiDialog?.styleOverrides?.paper as (p: { theme: typeof lightTheme }) => Record<string, unknown>;
+    expect(dialog({ theme: lightTheme })).toMatchObject({ borderRadius: 28 });
+    const appBar = c.MuiAppBar?.styleOverrides?.root as (p: { theme: typeof darkTheme }) => Record<string, unknown>;
+    expect(appBar({ theme: darkTheme })).toMatchObject({ backgroundColor: m3Dark.surfaceContainer, boxShadow: 'none' });
   });
 });

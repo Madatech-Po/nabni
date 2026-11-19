@@ -161,7 +161,7 @@ export default function FeaturedEducators({ educators }: { educators: EducatorDi
                         {educator.subjects.length > 0 && (
                           <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, justifyContent: 'center', mb: 3 }}>
                             {educator.subjects.slice(0, 3).map((subject) => (
-                              <Chip key={subject.id} label={subject.name_ar} size="small" sx={{ bgcolor: 'primary.50', color: 'primary.main', fontWeight: 500 }} />
+                              <Chip key={subject.id} label={subject.name_ar} size="small" sx={{ bgcolor: 'm3.secondaryContainer', color: 'm3.onSecondaryContainer', fontWeight: 600 }} />
                             ))}
                           </Box>
                         )}
