@@ -5,7 +5,7 @@ import ForgotPasswordForm from './ForgotPasswordForm';
 export default function ForgotPasswordPage() {
   return (
     <Container maxWidth="xs" sx={{ mt: 8 }}>
-      <Paper elevation={3} sx={{ p: 4, borderRadius: 2, textAlign: 'center' }}>
+      <Paper variant="outlined" sx={{ p: 4, textAlign: 'center' }}>
         <Typography variant="h5" component="h1" gutterBottom fontWeight="bold" color="primary">
           نسيت كلمة المرور؟
         </Typography>
@@ -18,7 +18,7 @@ export default function ForgotPasswordPage() {
         <Box mt={3}>
           <Typography variant="body2">
             تذكرت كلمة المرور؟{' '}
-            <Link href="/login" style={{ color: '#0d9488', fontWeight: 'bold', textDecoration: 'none' }}>
+            <Link href="/login" style={{ color: 'var(--md-sys-color-primary)', fontWeight: 700, textDecoration: 'none' }}>
               تسجيل الدخول
             </Link>
           </Typography>

@@ -108,14 +108,14 @@ export default function TestimonialsSection() {
   }, [emblaApi, onInit, onSelect]);
 
   return (
-    <Box sx={{ py: 12, bgcolor: 'grey.50' }}>
+    <Box sx={{ py: { xs: 8, md: 10 }, bgcolor: 'm3.surfaceContainerLow' }}>
       <Container maxWidth="lg">
         
         {/* Section Header */}
         <FadeInView>
           <Box sx={{ textAlign: 'center', mb: 8 }}>
-            <Typography variant="h3" color="primary" fontWeight="bold" gutterBottom>
-              ❤️ ماذا يقول أولياء الأمور عن نبني؟
+            <Typography variant="h2" color="text.primary" gutterBottom>
+              ماذا يقول أولياء الأمور عن نبني؟
             </Typography>
             <Typography variant="h6" color="text.secondary" sx={{ maxWidth: 700, mx: 'auto' }}>
               تعرف على تجارب أولياء الأمور الذين وجدوا المتخصص المناسب لأطفالهم عبر منصة نبني.
@@ -144,14 +144,7 @@ export default function TestimonialsSection() {
                       height: '100%',
                       display: 'flex',
                       flexDirection: 'column',
-                      borderRadius: '24px',
-                      bgcolor: '#fff', 
-                      boxShadow: '0 4px 12px rgba(0,0,0,0.03)',
-                      transition: 'all 0.3s ease',
-                      '&:hover': {
-                        transform: 'translateY(-8px)',
-                        boxShadow: '0 12px 24px rgba(0,0,0,0.1)'
-                      }
+                      bgcolor: 'background.paper',
                     }}
                   >
                     <CardContent sx={{ p: 4, display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
@@ -172,7 +165,7 @@ export default function TestimonialsSection() {
                         </Box>
 
                         {/* Rating */}
-                        <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', color: '#f59e0b' }}>
+                        <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', color: 'm3.tertiary' }}>
                           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                             <Star size={16} fill="currentColor" />
                             <Star size={16} fill="currentColor" />
@@ -229,7 +222,7 @@ export default function TestimonialsSection() {
                   width: selectedIndex === index ? 24 : 8, 
                   height: 8, 
                   borderRadius: 4, 
-                  bgcolor: selectedIndex === index ? 'primary.main' : 'grey.300',
+                  bgcolor: selectedIndex === index ? 'primary.main' : 'm3.outlineVariant',
                   transition: 'all 0.3s ease',
                   cursor: 'pointer'
                 }} 

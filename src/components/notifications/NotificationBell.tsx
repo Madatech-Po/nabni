@@ -10,7 +10,8 @@ import type { NotificationItem } from '@/services/notifications';
 import { formatDateTime } from '@/utils/formatDate';
 import { useNotificationActions } from './useNotificationActions';
 
-export const UNREAD_BG = 'rgba(13, 148, 136, 0.08)'; // the primary teal, faint
+/** Unread rows sit on the M3 secondary container, in both light and dark mode. */
+export const UNREAD_BG = 'm3.secondaryContainer';
 
 export interface NotificationBellProps {
   /** All the user's unread notifications, not just the ones in `items`. */

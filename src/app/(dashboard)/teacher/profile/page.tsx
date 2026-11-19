@@ -30,7 +30,7 @@ export default async function TeacherProfilePage() {
           <CannotOfferNotice reason={status} note={educator?.verificationReason} />
         </Box>
       )}
-      <Paper elevation={3} sx={{ p: 4, borderRadius: 2 }}>
+      <Paper variant="outlined" sx={{ p: 4 }}>
         <Typography variant="h5" component="h1" gutterBottom fontWeight="bold" color="primary">
           إعداد ملفك الشخصي كمعلم
         </Typography>

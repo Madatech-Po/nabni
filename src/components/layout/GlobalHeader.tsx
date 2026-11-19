@@ -32,17 +32,17 @@ function AccountActions({ signedIn, stacked = false }: { signedIn: boolean; stac
     <Stack direction={stacked ? 'column' : 'row'} spacing={1}>
       {signedIn ? (
         <>
-          <Button component={Link} href="/dashboard" variant="contained" color="primary" sx={{ borderRadius: 6, boxShadow: 'none' }}>
+          <Button component={Link} href="/dashboard" variant="contained" color="primary" sx={{ whiteSpace: 'nowrap' }}>
             لوحتي
           </Button>
           <SignOutButton />
         </>
       ) : (
         <>
-          <Button component={Link} href="/login" variant="outlined" color="primary" sx={{ borderRadius: 6 }}>
+          <Button component={Link} href="/login" variant="outlined" color="primary" sx={{ whiteSpace: 'nowrap' }}>
             تسجيل الدخول
           </Button>
-          <Button component={Link} href="/register" variant="contained" color="primary" sx={{ borderRadius: 6, boxShadow: 'none' }}>
+          <Button component={Link} href="/register" variant="contained" color="primary" sx={{ whiteSpace: 'nowrap' }}>
             إنشاء حساب
           </Button>
         </>
@@ -60,13 +60,13 @@ export default function GlobalHeader({ signedIn = false, notifications }: { sign
   const links = NAV_LINKS.filter((link) => !('visitorsOnly' in link && link.visitorsOnly && signedIn));
 
   return (
-    <AppBar position="sticky" color="inherit" elevation={1} sx={{ borderBottom: '1px solid #eaeaea' }}>
+    <AppBar position="sticky" sx={{ borderBottom: 1, borderColor: 'divider' }}>
       <Container maxWidth="xl">
         <Toolbar disableGutters sx={{ justifyContent: 'space-between', gap: 1 }}>
           <Logo href="/" size="sm" sx={{ mr: 2 }} />
 
           {/* Desktop navigation */}
-          <Box component="nav" aria-label="القائمة الرئيسية" sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 3 }}>
+          <Box component="nav" aria-label="القائمة الرئيسية" sx={{ display: { xs: 'none', lg: 'flex' }, alignItems: 'center', gap: 1 }}>
             {links.map((link) =>
               'highlight' in link && link.highlight ? (
                 <Button
@@ -74,12 +74,12 @@ export default function GlobalHeader({ signedIn = false, notifications }: { sign
                   component={Link}
                   href={link.href}
                   startIcon={capIcon}
-                  sx={{ color: 'm3.onPrimaryContainer', fontWeight: 'bold', bgcolor: 'm3.primaryContainer', px: 2, '&:hover': { bgcolor: 'm3.primaryContainer', filter: 'brightness(0.96)' } }}
+                  sx={{ color: 'm3.onPrimaryContainer', bgcolor: 'm3.primaryContainer', px: 2, whiteSpace: 'nowrap', '&:hover': { bgcolor: 'm3.primaryContainer', filter: 'brightness(0.96)' } }}
                 >
                   {link.label}
                 </Button>
               ) : (
-                <Button key={link.href} component={Link} href={link.href} sx={{ color: 'text.primary', fontWeight: 500 }}>
+                <Button key={link.href} component={Link} href={link.href} sx={{ color: 'text.primary', fontWeight: 600, whiteSpace: 'nowrap' }}>
                   {link.label}
                 </Button>
               ),
@@ -87,8 +87,8 @@ export default function GlobalHeader({ signedIn = false, notifications }: { sign
           </Box>
 
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            {/* Light/dark (NAB-143): in the bar on desktop, inside the menu on phones. */}
-            <ThemeModeToggle sx={{ display: { xs: 'none', md: 'inline-flex' } }} />
+            {/* Light/dark (NAB-143): in the bar on desktop, inside the menu on smaller screens. */}
+            <ThemeModeToggle sx={{ display: { xs: 'none', lg: 'inline-flex' } }} />
             {signedIn && (
               <NotificationBell
                 unreadCount={notifications?.unreadCount ?? 0}
@@ -104,7 +104,7 @@ export default function GlobalHeader({ signedIn = false, notifications }: { sign
               aria-label="القائمة"
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen(true)}
-              sx={{ display: { xs: 'inline-flex', md: 'none' } }}
+              sx={{ display: { xs: 'inline-flex', lg: 'none' } }}
             >
               <MenuIcon />
             </IconButton>

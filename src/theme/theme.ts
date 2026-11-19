@@ -26,6 +26,10 @@ declare module '@mui/material/Button' {
   interface ButtonPropsColorOverrides {
     tertiary: true;
   }
+  interface ButtonPropsVariantOverrides {
+    /** M3 filled tonal button: secondary-container background, for secondary actions. */
+    tonal: true;
+  }
 }
 declare module '@mui/material/Chip' {
   interface ChipPropsColorOverrides {
@@ -76,6 +80,11 @@ export function paletteFor(mode: ColorMode): PaletteOptions {
   };
 }
 
+/** An M3 state layer: `base` with `percent`% of `on` mixed in (hover 8%, pressed 12%). */
+export function stateLayer(base: string, on: string, percent = 8): string {
+  return `color-mix(in srgb, ${base} ${100 - percent}%, ${on})`;
+}
+
 /** The palette a style override should read: CSS variables under the CSS-vars provider, plain values otherwise. */
 export function palette(theme: Theme): Theme['palette'] {
   return ((theme as Theme & { vars?: { palette: Theme['palette'] } }).vars ?? theme).palette;
@@ -115,9 +124,28 @@ export const sharedThemeOptions: Omit<ThemeOptions, 'palette'> = {
           boxShadow: 'none',
           '&:hover': { boxShadow: 'none' },
         },
+        // M3 text buttons sit closer to their neighbours.
+        text: { padding: '10px 12px' },
+        // M3 outlined buttons draw their border in the outline role.
+        outlined: ({ theme }) => ({ borderColor: palette(theme).m3.outline }),
         sizeSmall: { padding: '6px 16px' },
         sizeLarge: { padding: '12px 32px' },
       },
+      variants: [
+        {
+          props: { variant: 'tonal' },
+          style: ({ theme }) => {
+            const { m3 } = palette(theme);
+            return {
+              backgroundColor: m3.secondaryContainer,
+              color: m3.onSecondaryContainer,
+              '&:hover': { backgroundColor: stateLayer(m3.secondaryContainer, m3.onSecondaryContainer) },
+              '&:active': { backgroundColor: stateLayer(m3.secondaryContainer, m3.onSecondaryContainer, 12) },
+              '&.Mui-disabled': { backgroundColor: stateLayer(m3.surface, m3.onSurface, 12), color: m3.onSurfaceVariant },
+            };
+          },
+        },
+      ],
     },
     MuiCard: {
       defaultProps: { elevation: 0 },

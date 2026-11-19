@@ -37,8 +37,10 @@ export default async function AdminMessagesPage(props: { searchParams: Promise<{
                 sx={{
                   p: 3,
                   borderInlineStart: '4px solid',
-                  borderInlineStartColor: handled ? 'divider' : 'warning.main',
-                  bgcolor: handled ? 'background.paper' : '#fff8e1', // amber-50: the theme has no warning.50
+                  borderInlineStartColor: handled ? 'divider' : 'm3.tertiary',
+                  // Waiting messages stand out on the gold tertiary container.
+                  bgcolor: handled ? 'background.paper' : 'm3.tertiaryContainer',
+                  color: handled ? 'text.primary' : 'm3.onTertiaryContainer',
                   opacity: handled ? 0.85 : 1,
                 }}
               >

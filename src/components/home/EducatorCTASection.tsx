@@ -4,35 +4,32 @@ import { Box, Container, Typography, Grid, Card, CardContent, Button } from '@mu
 import { GraduationCap, MailOpen, BadgeCheck, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { containerSx, type Tone } from '@/theme/tones';
 
 const FEATURES = [
   {
     id: 1,
     title: 'أنشئ ملفًا احترافيًا',
-    icon: <GraduationCap size={40} />,
-    color: '#e3f2fd',
-    iconColor: '#2196f3'
+    icon: <GraduationCap size={32} />,
+    tone: 'primary' as Tone,
   },
   {
     id: 2,
     title: 'استقبل طلبات جديدة باستمرار',
-    icon: <MailOpen size={40} />,
-    color: '#e8f5e9',
-    iconColor: '#4caf50'
+    icon: <MailOpen size={32} />,
+    tone: 'tertiary' as Tone,
   },
   {
     id: 3,
     title: 'ملف موثّق يطمئن أولياء الأمور',
-    icon: <BadgeCheck size={40} />,
-    color: '#fff8e1',
-    iconColor: '#ffc107'
+    icon: <BadgeCheck size={32} />,
+    tone: 'secondary' as Tone,
   },
   {
     id: 4,
     title: 'التسجيل مجاني دائمًا',
-    icon: <CheckCircle2 size={40} />,
-    color: '#fce4ec',
-    iconColor: '#e91e63'
+    icon: <CheckCircle2 size={32} />,
+    tone: 'primary' as Tone,
   }
 ];
 
@@ -70,57 +67,34 @@ function FadeInCard({ children, delay }: { children: React.ReactNode, delay: num
 }
 
 export default function EducatorCTASection() {
+  // A primary-container band: the one place on the home page that speaks to educators.
   return (
-    <Box sx={{ py: 12, bgcolor: 'primary.main', color: 'white', position: 'relative', overflow: 'hidden' }}>
-      {/* Decorative Background Elements */}
-      <Box sx={{ position: 'absolute', top: -100, right: -100, width: 300, height: 300, borderRadius: '50%', bgcolor: 'primary.light', opacity: 0.2 }} />
-      <Box sx={{ position: 'absolute', bottom: -50, left: -50, width: 200, height: 200, borderRadius: '50%', bgcolor: 'primary.dark', opacity: 0.3 }} />
-
-      <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
-        <Box sx={{ textAlign: 'center', mb: 8 }}>
-          <Typography variant="h3" fontWeight="bold" gutterBottom>
-            👩‍🏫 هل أنت متخصص تعليمي؟
+    <Box sx={{ py: { xs: 8, md: 10 }, bgcolor: 'm3.primaryContainer', color: 'm3.onPrimaryContainer' }}>
+      <Container maxWidth="lg">
+        <Box sx={{ textAlign: 'center', mb: 6 }}>
+          <Typography variant="h2" gutterBottom>
+            هل أنت متخصص تعليمي؟
           </Typography>
-          <Typography variant="h6" sx={{ maxWidth: 800, mx: 'auto', opacity: 0.9 }}>
+          <Typography variant="body1" sx={{ maxWidth: 800, mx: 'auto' }}>
             انضم إلى منصة نبني وأنشئ ملفك الاحترافي مجانًا، وابدأ في الوصول إلى أولياء الأمور الباحثين عن خدماتك التعليمية.
           </Typography>
         </Box>
 
-        <Grid container spacing={4} sx={{ mb: 8 }}>
+        <Grid container spacing={3} sx={{ mb: 6 }}>
           {FEATURES.map((feature, index) => (
             <Grid item xs={12} sm={6} md={3} key={feature.id}>
               <FadeInCard delay={index * 150}>
-                <Card 
-                  sx={{ 
-                    height: '100%', 
-                    borderRadius: 4, 
-                    bgcolor: 'white',
-                    transition: 'transform 0.3s ease',
-                    '&:hover': {
-                      transform: 'translateY(-8px)',
-                      '& .icon-wrapper': { transform: 'scale(1.1)' }
-                    }
-                  }}
-                >
-                  <CardContent sx={{ p: 4, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                    <Box 
-                      className="icon-wrapper"
-                      sx={{ 
-                        width: 80, 
-                        height: 80, 
-                        borderRadius: '50%', 
-                        bgcolor: feature.color, 
-                        color: feature.iconColor,
-                        display: 'flex', 
-                        alignItems: 'center', 
-                        justifyContent: 'center',
-                        mb: 3,
-                        transition: 'transform 0.3s ease'
-                      }}
+                <Card sx={{ height: '100%', bgcolor: 'm3.surfaceContainerLowest', borderColor: 'transparent' }}>
+                  <CardContent sx={{ p: 3, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                    <Box
+                      sx={[
+                        containerSx(feature.tone),
+                        { width: 64, height: 64, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 2 },
+                      ]}
                     >
                       {feature.icon}
                     </Box>
-                    <Typography variant="h6" color="text.primary" fontWeight="bold">
+                    <Typography variant="h5" component="h3" color="text.primary">
                       {feature.title}
                     </Typography>
                   </CardContent>
@@ -131,39 +105,15 @@ export default function EducatorCTASection() {
         </Grid>
 
         <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, flexWrap: 'wrap' }}>
-          <Button 
-            component={Link} 
-            href="/register?role=educator" 
-            variant="contained" 
-            size="large"
-            sx={{ 
-              bgcolor: 'white', 
-              color: 'primary.main', 
-              px: 6, 
-              py: 1.5, 
-              borderRadius: 8, 
-              fontSize: '1.2rem',
-              fontWeight: 'bold',
-              '&:hover': { bgcolor: 'grey.100' }
-            }}
-          >
+          <Button component={Link} href="/register?role=educator" variant="contained" size="large">
             سجل كمتخصص الآن
           </Button>
-          <Button 
-            component={Link} 
-            href="/about" 
-            variant="outlined" 
+          <Button
+            component={Link}
+            href="/about"
+            variant="outlined"
             size="large"
-            sx={{ 
-              borderColor: 'white', 
-              color: 'white', 
-              px: 4, 
-              py: 1.5, 
-              borderRadius: 8, 
-              fontSize: '1.1rem',
-              borderWidth: '2px',
-              '&:hover': { borderWidth: '2px', borderColor: 'grey.200', color: 'grey.200' }
-            }}
+            sx={{ color: 'm3.onPrimaryContainer', borderColor: 'm3.onPrimaryContainer', '&:hover': { borderColor: 'm3.onPrimaryContainer' } }}
           >
             تعرف على كيفية عمل المنصة
           </Button>

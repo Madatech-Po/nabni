@@ -4,7 +4,7 @@ import Logo from '@/components/brand/Logo';
 
 export default function GlobalFooter() {
   return (
-    <Box component="footer" sx={{ bgcolor: 'grey.100', pt: 6, pb: 4, mt: 'auto' }}>
+    <Box component="footer" sx={{ bgcolor: 'm3.surfaceContainer', color: 'text.primary', pt: 6, pb: 4, mt: 'auto' }}>
       <Container maxWidth="lg">
         <Grid container spacing={4}>
           <Grid item xs={12} sm={4}>
@@ -35,7 +35,7 @@ export default function GlobalFooter() {
             </Box>
           </Grid>
         </Grid>
-        <Typography variant="body2" color="text.secondary" align="center" sx={{ mt: 4, pt: 2, borderTop: '1px solid #ddd' }}>
+        <Typography variant="body2" color="text.secondary" align="center" sx={{ mt: 4, pt: 2, borderTop: 1, borderColor: 'divider' }}>
           © {new Date().getFullYear()} Nabni. جميع الحقوق محفوظة.
         </Typography>
       </Container>

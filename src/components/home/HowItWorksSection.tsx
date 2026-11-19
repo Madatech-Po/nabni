@@ -4,31 +4,29 @@ import { useEffect, useRef, useState } from 'react';
 import { Box, Container, Typography, Grid, Card, CardContent, Button } from '@mui/material';
 import { Search, MessageSquare, Handshake } from 'lucide-react';
 import Link from 'next/link';
+import { containerSx, type Tone } from '@/theme/tones';
 
 const STEPS = [
   {
     num: 1,
     title: 'ابحث أو أنشئ طلبًا',
     description: 'استعرض المتخصصين أو أنشئ طلباً يوضح احتياجات طفلك التعليمية.',
-    icon: <Search size={48} />,
-    color: '#e3f2fd', // pastel blue
-    iconColor: '#2196f3'
+    icon: <Search size={36} />,
+    tone: 'primary' as Tone,
   },
   {
     num: 2,
     title: 'استقبل العروض',
     description: 'سيقوم المتخصصون المناسبون بإرسال عروضهم مع نبذة عن خبراتهم وأسعارهم.',
-    icon: <MessageSquare size={48} />,
-    color: '#f3e5f5', // pastel purple
-    iconColor: '#9c27b0'
+    icon: <MessageSquare size={36} />,
+    tone: 'tertiary' as Tone,
   },
   {
     num: 3,
     title: 'اختر وابدأ التعلم',
     description: 'اختر أفضل متخصص، وافتح بيانات التواصل لبدء رحلة التعلم.',
-    icon: <Handshake size={48} />,
-    color: '#e8f5e9', // pastel green
-    iconColor: '#4caf50'
+    icon: <Handshake size={36} />,
+    tone: 'secondary' as Tone,
   }
 ];
 
@@ -68,105 +66,81 @@ function FadeInCard({ children, delay }: { children: React.ReactNode, delay: num
 
 export default function HowItWorksSection() {
   return (
-    <Box sx={{ py: 12, bgcolor: 'grey.50', overflow: 'hidden' }}>
+    <Box sx={{ py: { xs: 8, md: 10 }, bgcolor: 'm3.surfaceContainerLow', overflow: 'hidden' }}>
       <Container maxWidth="lg">
-        
-        {/* Header */}
-        <Box sx={{ textAlign: 'center', mb: 10 }}>
-          <Typography variant="h3" color="primary" fontWeight="bold" gutterBottom>
+        <Box sx={{ textAlign: 'center', mb: 8 }}>
+          <Typography variant="h2" color="text.primary" gutterBottom>
             كيف تعمل منصة نبني؟
           </Typography>
-          <Typography variant="h6" color="text.secondary">
+          <Typography variant="body1" color="text.secondary">
             ابدأ رحلة طفلك التعليمية في ثلاث خطوات بسيطة.
           </Typography>
         </Box>
 
-        {/* Timeline Flow */}
         <Box sx={{ position: 'relative' }}>
-          
-          {/* Subtle curved connecting line (Visible only on Desktop md and up) */}
-          <Box 
-            sx={{ 
+          {/* The dashed line that joins the steps (desktop only). */}
+          <Box
+            sx={{
               display: { xs: 'none', md: 'block' },
               position: 'absolute',
-              top: '120px', // Align with the center of the icons
+              top: '92px',
               left: '15%',
               right: '15%',
-              height: 2,
-              borderBottom: '3px dashed #e0e0e0',
-              zIndex: 0
+              borderBottom: '2px dashed',
+              borderColor: 'm3.outlineVariant',
+              zIndex: 0,
             }}
           />
 
-          <Grid container spacing={6} sx={{ position: 'relative', zIndex: 1 }}>
+          <Grid container spacing={{ xs: 5, md: 4 }} sx={{ position: 'relative', zIndex: 1 }}>
             {STEPS.map((step, index) => (
               <Grid item xs={12} md={4} key={step.num}>
                 <FadeInCard delay={index * 200}>
-                  <Card 
-                    sx={{ 
-                      height: '100%',
-                      borderRadius: '24px',
-                      background: `linear-gradient(135deg, #ffffff 0%, ${step.color}33 100%)`, // highly subtle pastel gradient
-                      boxShadow: '0 8px 24px rgba(0,0,0,0.04)',
-                      textAlign: 'center',
-                      position: 'relative',
-                      overflow: 'visible', // To allow the top badge to break out if needed
-                      transition: 'all 0.3s ease',
-                      '&:hover': {
-                        transform: 'translateY(-10px)',
-                        boxShadow: '0 16px 32px rgba(0,0,0,0.1)',
-                        '& .icon-container': { transform: 'scale(1.1)' }
-                      }
-                    }}
-                  >
-                    <CardContent sx={{ p: 5, pt: 6 }}>
-                      {/* Step Number Badge */}
-                      <Box 
+                  <Card sx={{ height: '100%', textAlign: 'center', position: 'relative', overflow: 'visible' }}>
+                    <CardContent sx={{ p: 4, pt: 5 }}>
+                      {/* Step number */}
+                      <Box
                         sx={{
                           position: 'absolute',
-                          top: -20,
+                          top: -18,
                           left: '50%',
                           transform: 'translateX(-50%)',
-                          width: 40,
-                          height: 40,
+                          width: 36,
+                          height: 36,
                           borderRadius: '50%',
-                          bgcolor: 'white',
+                          bgcolor: 'primary.main',
+                          color: 'primary.contrastText',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-                          fontWeight: 'bold',
-                          color: step.iconColor,
-                          fontSize: '1.2rem'
+                          fontWeight: 700,
                         }}
                       >
                         {step.num}
                       </Box>
 
-                      {/* Icon Container */}
-                      <Box 
-                        className="icon-container"
-                        sx={{ 
-                          width: 100, 
-                          height: 100, 
-                          borderRadius: '50%', 
-                          bgcolor: step.color,
-                          color: step.iconColor,
-                          display: 'flex', 
-                          alignItems: 'center', 
-                          justifyContent: 'center',
-                          mx: 'auto',
-                          mb: 4,
-                          transition: 'transform 0.3s ease'
-                        }}
+                      <Box
+                        sx={[
+                          containerSx(step.tone),
+                          {
+                            width: 88,
+                            height: 88,
+                            borderRadius: '28px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            mx: 'auto',
+                            mb: 3,
+                          },
+                        ]}
                       >
                         {step.icon}
                       </Box>
 
-                      <Typography variant="h5" fontWeight="bold" color="text.primary" gutterBottom>
+                      <Typography variant="h3" color="text.primary" gutterBottom>
                         {step.title}
                       </Typography>
-                      <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.8 }}>
+                      <Typography variant="body1" color="text.secondary">
                         {step.description}
                       </Typography>
                     </CardContent>
@@ -177,19 +151,11 @@ export default function HowItWorksSection() {
           </Grid>
         </Box>
 
-        {/* Bottom CTA */}
         <Box sx={{ textAlign: 'center', mt: 8 }}>
-          <Button 
-            component={Link} 
-            href="/register" 
-            variant="contained" 
-            size="large" 
-            sx={{ px: 8, py: 2, borderRadius: 8, fontSize: '1.2rem', boxShadow: '0 8px 16px rgba(0,0,0,0.15)' }}
-          >
+          <Button component={Link} href="/register" variant="contained" size="large">
             ابدأ الآن
           </Button>
         </Box>
-
       </Container>
     </Box>
   );

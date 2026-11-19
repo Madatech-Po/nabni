@@ -1,7 +1,9 @@
 'use client';
 
-import { Box, Container, Typography, Button, TextField, InputAdornment, Grid, Chip } from '@mui/material';
-import { Search, PlusCircle, CheckCircle, GraduationCap } from 'lucide-react';
+import { Box, Container, Typography, Button, TextField, InputAdornment, Grid } from '@mui/material';
+import SearchRounded from '@mui/icons-material/SearchRounded';
+import AddCircleOutlineRounded from '@mui/icons-material/AddCircleOutlineRounded';
+import SchoolRounded from '@mui/icons-material/SchoolRounded';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState, type FormEvent } from 'react';
@@ -23,27 +25,25 @@ export default function HeroSection() {
   }
 
   return (
-    <Box sx={{ bgcolor: 'background.default', py: { xs: 8, md: 12 }, overflow: 'hidden' }}>
+    <Box sx={{ bgcolor: 'background.default', py: { xs: 6, md: 10 }, overflow: 'hidden' }}>
       <Container maxWidth="lg">
-        <Grid container spacing={4} alignItems="center">
+        <Grid container spacing={{ xs: 4, md: 6 }} alignItems="center">
           <Grid item xs={12} md={6}>
-            <Box sx={{ pr: { md: 4 } }}>
-              <Typography 
-                variant="h2" 
-                component="h1" 
-                fontWeight="900" 
-                color="primary.main" 
+            <Box>
+              <Typography
+                variant="h1"
+                color="text.primary"
                 gutterBottom
-                sx={{ fontSize: { xs: '2.5rem', md: '3.5rem' }, lineHeight: 1.2 }}
+                sx={{ fontSize: { xs: '36px', md: '45px' }, lineHeight: { xs: '44px', md: '52px' } }}
               >
                 نبني... خطوة طفلك الأولى نحو التعلم.
               </Typography>
-              <Typography variant="h6" color="text.secondary" paragraph sx={{ mb: 4, fontWeight: 400 }}>
+              <Typography variant="body1" color="text.secondary" paragraph sx={{ mb: 4, fontSize: { md: '18px' }, lineHeight: { md: '28px' } }}>
                 سواء كنت ولي أمر يبحث عن أفضل متخصص لطفله، أو متخصصًا تعليميًا يرغب في الوصول إلى المزيد من أولياء الأمور، فإن نبني تجمعكم في منصة واحدة سهلة وآمنة.
               </Typography>
 
               <Box component="form" role="search" onSubmit={handleSearch}>
-                <Box sx={{ mb: 4 }}>
+                <Box sx={{ mb: 3 }}>
                   <TextField
                     fullWidth
                     placeholder="ابحث عن متخصص، مادة، أو محافظة..."
@@ -53,68 +53,37 @@ export default function HeroSection() {
                     inputProps={{ 'aria-label': 'ابحث عن متخصص، مادة، أو محافظة', maxLength: 100 }}
                     InputProps={{
                       startAdornment: (
-                        <InputAdornment position="start">
-                          <Search color="#9e9e9e" />
+                        <InputAdornment position="start" sx={{ color: 'text.secondary' }}>
+                          <SearchRounded />
                         </InputAdornment>
                       ),
-                      sx: { borderRadius: '50px', bgcolor: 'background.paper', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }
+                      // M3 search bar: full-round, on surface-container-high.
+                      sx: { borderRadius: 999, bgcolor: 'm3.surfaceContainerHigh', '& fieldset': { borderColor: 'transparent' } },
                     }}
                   />
                 </Box>
 
-                <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 2, width: '100%', mb: 4 }}>
-                  <Button
-                    type="submit"
-                    variant="contained" 
-                    size="large" 
-                    startIcon={<Search size={20} />}
-                    sx={{ flex: 1, borderRadius: '50px', py: 1.5, fontSize: '1.1rem', border: '2px solid transparent', whiteSpace: 'nowrap' }}
-                  >
+                <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, flexWrap: 'wrap', gap: 1.5 }}>
+                  <Button type="submit" variant="contained" size="large" startIcon={<SearchRounded />} sx={{ whiteSpace: 'nowrap' }}>
                     ابحث عن متخصص
                   </Button>
-                  <Button 
-                    component={Link} 
-                    href="/requests/new" 
-                    variant="outlined" 
-                    size="large"
-                    startIcon={<PlusCircle size={20} />}
-                    sx={{ flex: 1, borderRadius: '50px', py: 1.5, fontSize: '1.1rem', borderWidth: '2px', '&:hover': { borderWidth: '2px' }, whiteSpace: 'nowrap' }}
-                  >
+                  <Button component={Link} href="/requests/new" variant="tonal" size="large" startIcon={<AddCircleOutlineRounded />} sx={{ whiteSpace: 'nowrap' }}>
                     أنشئ طلبًا
                   </Button>
-                  <Button 
-                    component={Link} 
-                    href="/register?role=educator" 
-                    variant="contained" 
-                    color="secondary"
-                    size="large"
-                    startIcon={<GraduationCap size={20} />}
-                    sx={{ 
-                      flex: 1,
-                      borderRadius: '50px', 
-                      py: 1.5, 
-                      fontSize: '1.1rem',
-                      border: '2px solid transparent',
-                      bgcolor: 'primary.dark',
-                      color: 'white',
-                      whiteSpace: 'nowrap',
-                      '&:hover': { bgcolor: 'primary.main', border: '2px solid transparent' }
-                    }}
-                  >
+                  <Button component={Link} href="/register?role=educator" variant="outlined" size="large" startIcon={<SchoolRounded />} sx={{ whiteSpace: 'nowrap' }}>
                     انضم كمتخصص
                   </Button>
                 </Box>
               </Box>
-
             </Box>
           </Grid>
-          
+
           <Grid item xs={12} md={6}>
-            <Box sx={{ position: 'relative', height: { xs: 300, md: 500 }, width: '100%', borderRadius: 8, overflow: 'hidden' }}>
-              <Image 
-                src="/images/hero_natural.jpg" 
-                alt="طفل يتعلم مع معلم" 
-                fill 
+            <Box sx={{ position: 'relative', height: { xs: 280, md: 460 }, width: '100%', borderRadius: '28px', overflow: 'hidden', bgcolor: 'm3.primaryContainer' }}>
+              <Image
+                src="/images/hero_natural.jpg"
+                alt="طفل يتعلم مع معلم"
+                fill
                 style={{ objectFit: 'cover' }}
                 priority
               />

@@ -13,7 +13,7 @@ export default async function ParentProfilePage() {
 
   return (
     <Container maxWidth="sm" sx={{ mt: 8, mb: 8 }}>
-      <Paper elevation={3} sx={{ p: 4, borderRadius: 2 }}>
+      <Paper variant="outlined" sx={{ p: 4 }}>
         <Typography variant="h5" component="h1" gutterBottom fontWeight="bold" color="primary">
           إكمال بيانات ولي الأمر
         </Typography>

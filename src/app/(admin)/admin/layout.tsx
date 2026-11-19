@@ -26,8 +26,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const notifications = await getHeaderNotifications();
 
   return (
-    <Box sx={{ minHeight: '100vh', bgcolor: 'grey.50' }}>
-      <Box component="header" sx={{ bgcolor: 'primary.main', color: 'primary.contrastText', py: 2 }}>
+    <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
+      {/* A flat M3 top bar on surface-container, like the site header. */}
+      <Box component="header" sx={{ bgcolor: 'm3.surfaceContainer', color: 'text.primary', borderBottom: 1, borderColor: 'divider', py: 2 }}>
         <Container maxWidth="lg">
           <Stack direction={{ xs: 'column', md: 'row' }} spacing={{ xs: 1.5, md: 4 }} alignItems={{ md: 'center' }}>
             <Stack direction="row" spacing={2} alignItems="center">

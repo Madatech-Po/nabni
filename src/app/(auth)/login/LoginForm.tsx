@@ -117,7 +117,7 @@ export default function LoginForm() {
         disabled={loading}
       />
       <Typography variant="body2" sx={{ textAlign: 'start' }}>
-        <Link href="/forgot-password" style={{ color: '#0d9488', textDecoration: 'none' }}>
+        <Link href="/forgot-password" style={{ color: 'var(--md-sys-color-primary)', textDecoration: 'none' }}>
           نسيت كلمة المرور؟
         </Link>
       </Typography>

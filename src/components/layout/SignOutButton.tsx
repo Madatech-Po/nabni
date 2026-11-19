@@ -24,7 +24,7 @@ export default function SignOutButton({ variant = 'outlined', color = 'primary',
   }
 
   return (
-    <Button onClick={signOut} disabled={busy} variant={variant} color={color} sx={[{ borderRadius: 6 }, ...(Array.isArray(sx) ? sx : [sx])]}>
+    <Button onClick={signOut} disabled={busy} variant={variant} color={color} sx={sx}>
       تسجيل الخروج
     </Button>
   );

@@ -7,7 +7,7 @@ import LoginForm from './LoginForm';
 export default function LoginPage() {
   return (
     <Container maxWidth="xs" sx={{ mt: 8 }}>
-      <Paper elevation={3} sx={{ p: 4, borderRadius: 2, textAlign: 'center' }}>
+      <Paper variant="outlined" sx={{ p: 4, textAlign: 'center' }}>
         <Box sx={{ mb: 2 }}>
           <Logo href="/" size="md" />
         </Box>
@@ -26,7 +26,7 @@ export default function LoginPage() {
         <Box mt={3}>
           <Typography variant="body2">
             ليس لديك حساب؟{' '}
-            <Link href="/register" style={{ color: '#0d9488', fontWeight: 'bold', textDecoration: 'none' }}>
+            <Link href="/register" style={{ color: 'var(--md-sys-color-primary)', fontWeight: 700, textDecoration: 'none' }}>
               إنشاء حساب جديد
             </Link>
           </Typography>

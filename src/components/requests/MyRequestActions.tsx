@@ -67,7 +67,7 @@ export default function MyRequestActions({
           {error && <Alert severity="error" sx={{ mb: 1.5 }}>{error}</Alert>}
           <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
             {pendingOffers !== undefined && (
-              <Button component={Link} href={`/parent/requests/${requestId}`} size="small" variant="contained" color="secondary">
+              <Button component={Link} href={`/parent/requests/${requestId}`} size="small" variant="tonal">
                 العروض{pendingOffers > 0 ? ` (${pendingOffers} جديد)` : ''}
               </Button>
             )}

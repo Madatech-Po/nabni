@@ -27,7 +27,7 @@ export default async function DashboardPage() {
 
   return (
     <Container maxWidth="md" sx={{ mt: 8 }}>
-      <Paper elevation={3} sx={{ p: 4, textAlign: 'center' }}>
+      <Paper variant="outlined" sx={{ p: 4, textAlign: 'center' }}>
         <Typography variant="h4" color="primary" gutterBottom>
           لوحة التحكم العامة
         </Typography>

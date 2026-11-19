@@ -16,14 +16,14 @@ export default function TutorCard({ tutor }: { tutor: EducatorDirectoryItem }) {
           </Avatar>
         </Box>
 
-        <Typography variant="h6" fontWeight="bold" align="center" gutterBottom>
+        <Typography variant="h5" component="h3" align="center" gutterBottom>
           {fullName}
         </Typography>
 
         <Stack direction="row" spacing={2} justifyContent="center" mb={2} flexWrap="wrap">
           {tutor.governorate_name_ar && (
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-              <MapPin size={16} color="#757575" />
+              <Box component={MapPin} size={16} sx={{ color: 'text.secondary' }} />
               <Typography variant="caption" color="text.secondary">
                 {tutor.governorate_name_ar}
               </Typography>
@@ -31,7 +31,7 @@ export default function TutorCard({ tutor }: { tutor: EducatorDirectoryItem }) {
           )}
           {tutor.experience_years != null && (
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-              <Briefcase size={16} color="#757575" />
+              <Box component={Briefcase} size={16} sx={{ color: 'text.secondary' }} />
               <Typography variant="caption" color="text.secondary">
                 {tutor.experience_years} سنوات خبرة
               </Typography>

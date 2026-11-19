@@ -1,22 +1,26 @@
 import { Box, Container, Grid, Paper, Typography } from '@mui/material';
-import { GraduationCap, FileText, MapPin, Handshake } from 'lucide-react';
+import SchoolRounded from '@mui/icons-material/SchoolRounded';
+import DescriptionRounded from '@mui/icons-material/DescriptionRounded';
+import PlaceRounded from '@mui/icons-material/PlaceRounded';
+import HandshakeRounded from '@mui/icons-material/HandshakeRounded';
 import type { ReactNode } from 'react';
 import type { PublicHomeStats } from '@/types/database';
+import { containerSx, type Tone } from '@/theme/tones';
 
 interface StatCard {
   key: keyof PublicHomeStats;
   icon: ReactNode;
   label: string;
-  color: string;
+  tone: Tone;
 }
 
 // Real counts from public_home_stats() (NAB-123). It is a pilot, so the numbers are small:
 // they are shown as they are, without "+" or rounding up.
 const CARDS: StatCard[] = [
-  { key: 'verified_active_educators', icon: <GraduationCap size={40} color="#4dabf5" />, label: 'متخصص موثّق على نبني', color: '#e3f2fd' },
-  { key: 'open_requests', icon: <FileText size={40} color="#ffb74d" />, label: 'طلب مفتوح الآن', color: '#fff3e0' },
-  { key: 'governorates_covered', icon: <MapPin size={40} color="#81c784" />, label: 'محافظة يعمل فيها متخصصونا', color: '#e8f5e9' },
-  { key: 'accepted_offers_total', icon: <Handshake size={40} color="#ba68c8" />, label: 'اتفاق تم بين ولي أمر ومتخصص', color: '#f3e5f5' },
+  { key: 'verified_active_educators', icon: <SchoolRounded />, label: 'متخصص موثّق على نبني', tone: 'primary' },
+  { key: 'open_requests', icon: <DescriptionRounded />, label: 'طلب مفتوح الآن', tone: 'tertiary' },
+  { key: 'governorates_covered', icon: <PlaceRounded />, label: 'محافظة يعمل فيها متخصصونا', tone: 'secondary' },
+  { key: 'accepted_offers_total', icon: <HandshakeRounded />, label: 'اتفاق تم بين ولي أمر ومتخصص', tone: 'primary' },
 ];
 
 export default function StatsSection({ stats }: { stats: PublicHomeStats | null }) {
@@ -28,28 +32,27 @@ export default function StatsSection({ stats }: { stats: PublicHomeStats | null 
   if (cards.length === 0) return null;
 
   return (
-    <Box component="section" aria-label="نبني بالأرقام" sx={{ py: 8, bgcolor: 'common.white' }}>
+    <Box component="section" aria-label="نبني بالأرقام" sx={{ py: 8, bgcolor: 'm3.surfaceContainerLow' }}>
       <Container maxWidth="lg">
         <Grid container spacing={4} justifyContent="center">
           {cards.map((card) => (
             <Grid item xs={12} sm={6} md={3} key={card.key}>
               <Paper
                 elevation={0}
-                sx={{
-                  p: 4,
-                  textAlign: 'center',
-                  borderRadius: 4,
-                  bgcolor: card.color,
-                  height: '100%',
-                  transition: 'transform 0.3s ease',
-                  '&:hover': { transform: 'translateY(-5px)' },
-                }}
+                sx={{ p: 3, textAlign: 'center', borderRadius: '12px', bgcolor: 'background.paper', height: '100%' }}
               >
-                <Box sx={{ mb: 2, display: 'flex', justifyContent: 'center' }}>{card.icon}</Box>
-                <Typography variant="h3" fontWeight="bold" color="text.primary" gutterBottom>
+                <Box
+                  sx={[
+                    containerSx(card.tone),
+                    { width: 56, height: 56, borderRadius: '16px', mx: 'auto', mb: 2, display: 'flex', alignItems: 'center', justifyContent: 'center' },
+                  ]}
+                >
+                  {card.icon}
+                </Box>
+                <Typography variant="h2" component="p" color="text.primary" gutterBottom>
                   {stats[card.key].toLocaleString('ar-EG')}
                 </Typography>
-                <Typography variant="h6" color="text.secondary">
+                <Typography variant="body2" color="text.secondary">
                   {card.label}
                 </Typography>
               </Paper>

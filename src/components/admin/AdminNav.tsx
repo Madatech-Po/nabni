@@ -30,13 +30,14 @@ export default function AdminNav() {
             sx={{
               px: 1.5,
               py: 0.75,
-              borderRadius: 1,
+              borderRadius: 999,
               whiteSpace: 'nowrap',
-              color: 'inherit',
               textDecoration: 'none',
-              fontWeight: active ? 'bold' : 'normal',
-              bgcolor: active ? 'rgba(255, 255, 255, 0.2)' : 'transparent',
-              '&:hover': { bgcolor: 'rgba(255, 255, 255, 0.12)' },
+              fontWeight: active ? 700 : 600,
+              // M3 navigation: the active section on the secondary container.
+              color: active ? 'm3.onSecondaryContainer' : 'text.secondary',
+              bgcolor: active ? 'm3.secondaryContainer' : 'transparent',
+              '&:hover': { bgcolor: active ? 'm3.secondaryContainer' : 'action.hover' },
             }}
           >
             {label}

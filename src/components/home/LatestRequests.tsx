@@ -12,24 +12,24 @@ export default function LatestRequests({ requests }: { requests: RequestFeedItem
   if (requests.length === 0) return null;
 
   return (
-    <Box component="section" aria-label="أحدث الطلبات" sx={{ py: 10, bgcolor: 'common.white' }}>
+    <Box component="section" aria-label="أحدث الطلبات" sx={{ py: { xs: 8, md: 10 }, bgcolor: 'm3.surfaceContainerLow' }}>
       <Container maxWidth="lg">
         {/* Section Header */}
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: 6, flexWrap: 'wrap', gap: 2 }}>
           <Box>
-            <Typography variant="h3" color="primary" fontWeight="bold" gutterBottom>
+            <Typography variant="h2" color="text.primary" gutterBottom>
               يبحث أولياء الأمور الآن عن...
             </Typography>
-            <Typography variant="h6" color="text.secondary">
+            <Typography variant="body1" color="text.secondary">
               استعرض أحدث الطلبات المنشورة. إذا كنت متخصصًا مناسبًا يمكنك تقديم عرض بعد إنشاء حساب.
             </Typography>
           </Box>
-          <Button component={Link} href="/requests" variant="outlined" size="large" sx={{ borderRadius: 8 }}>
+          <Button component={Link} href="/requests" variant="outlined" size="large">
             عرض جميع الطلبات
           </Button>
         </Box>
 
-        <Grid container spacing={4}>
+        <Grid container spacing={3}>
           {requests.slice(0, LATEST_REQUESTS_COUNT).map((request) => (
             <Grid item xs={12} sm={6} md={4} key={request.id}>
               <RequestCard request={request} />

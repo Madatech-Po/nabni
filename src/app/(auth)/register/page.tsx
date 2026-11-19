@@ -7,7 +7,7 @@ import RegisterForm from './RegisterForm';
 export default function RegisterPage() {
   return (
     <Container maxWidth="xs" sx={{ mt: 8, mb: 8 }}>
-      <Paper elevation={3} sx={{ p: 4, borderRadius: 2, textAlign: 'center' }}>
+      <Paper variant="outlined" sx={{ p: 4, textAlign: 'center' }}>
         <Box sx={{ mb: 2 }}>
           <Logo href="/" size="md" />
         </Box>
@@ -26,7 +26,7 @@ export default function RegisterPage() {
         <Box mt={3}>
           <Typography variant="body2">
             لديك حساب بالفعل؟{' '}
-            <Link href="/login" style={{ color: '#0d9488', fontWeight: 'bold', textDecoration: 'none' }}>
+            <Link href="/login" style={{ color: 'var(--md-sys-color-primary)', fontWeight: 700, textDecoration: 'none' }}>
               تسجيل الدخول
             </Link>
           </Typography>

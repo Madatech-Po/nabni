@@ -111,3 +111,20 @@ describe('CSS-variables theme (NAB-143)', () => {
     expect(vars.tertiary.main).toMatch(/^var\(--mui-palette-tertiary-main/);
   });
 });
+
+describe('M3 button styles (NAB-144)', () => {
+  type StyleFn = (p: { theme: typeof lightTheme }) => Record<string, unknown>;
+  const button = lightTheme.components!.MuiButton!;
+
+  it('has a filled-tonal variant on the secondary container', () => {
+    const tonal = button.variants!.find((v) => (v.props as { variant?: string }).variant === 'tonal')!;
+    const style = (tonal.style as StyleFn)({ theme: lightTheme });
+    expect(style).toMatchObject({ backgroundColor: m3Light.secondaryContainer, color: m3Light.onSecondaryContainer });
+    expect((style['&:hover'] as { backgroundColor: string }).backgroundColor).toContain('color-mix');
+  });
+
+  it('draws outlined buttons in the outline role and keeps text buttons compact', () => {
+    expect((button.styleOverrides!.outlined as StyleFn)({ theme: darkTheme as typeof lightTheme })).toEqual({ borderColor: m3Dark.outline });
+    expect(button.styleOverrides!.text).toEqual({ padding: '10px 12px' });
+  });
+});

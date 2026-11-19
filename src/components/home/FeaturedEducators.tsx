@@ -11,6 +11,17 @@ import { getInitial } from '@/utils/initials';
 
 type EmblaApi = NonNullable<UseEmblaCarouselType[1]>;
 
+// The carousel arrows: M3 filled-tonal icon buttons, hidden on phones (swipe instead).
+const arrowSx = {
+  position: 'absolute',
+  top: '50%',
+  transform: 'translateY(-50%)',
+  bgcolor: 'm3.secondaryContainer',
+  color: 'm3.onSecondaryContainer',
+  display: { xs: 'none', md: 'flex' },
+  '&:hover': { bgcolor: 'm3.secondaryContainer', filter: 'brightness(0.95)' },
+} as const;
+
 /** Fewer real educators than this and the carousel would look empty, so the section shows an invite. */
 export const MIN_FEATURED_EDUCATORS = 3;
 
@@ -48,15 +59,15 @@ export default function FeaturedEducators({ educators }: { educators: EducatorDi
 
   if (educators.length < MIN_FEATURED_EDUCATORS) {
     return (
-      <Box component="section" aria-label="انضم كمتخصص" sx={{ py: 8, bgcolor: 'grey.50', textAlign: 'center' }}>
+      <Box component="section" aria-label="انضم كمتخصص" sx={{ py: 8, bgcolor: 'background.default', textAlign: 'center' }}>
         <Container maxWidth="md">
-          <Typography variant="h4" color="primary" fontWeight="bold" gutterBottom>
+          <Typography variant="h2" color="text.primary" gutterBottom>
             انضم كمتخصص
           </Typography>
-          <Typography variant="h6" color="text.secondary" sx={{ mb: 3 }}>
+          <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
             نبني في بدايتها، ونرحب بالمتخصصين الأوائل. سجّل وأنشئ ملفك ليصلك أولياء الأمور.
           </Typography>
-          <Button component={Link} href="/register?role=educator" variant="contained" size="large" sx={{ borderRadius: 8, px: 5 }}>
+          <Button component={Link} href="/register?role=educator" variant="contained" size="large">
             سجّل كمتخصص
           </Button>
         </Container>
@@ -65,20 +76,20 @@ export default function FeaturedEducators({ educators }: { educators: EducatorDi
   }
 
   return (
-    <Box component="section" aria-label="متخصصون موثّقون" sx={{ py: 10, bgcolor: 'grey.50', overflow: 'hidden' }}>
+    <Box component="section" aria-label="متخصصون موثّقون" sx={{ py: { xs: 8, md: 10 }, bgcolor: 'background.default', overflow: 'hidden' }}>
       <Container maxWidth="lg">
 
         {/* Section Header */}
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: 6, flexWrap: 'wrap', gap: 2 }}>
           <Box>
-            <Typography variant="h3" color="primary" fontWeight="bold" gutterBottom>
+            <Typography variant="h2" color="text.primary" gutterBottom>
               متخصصون موثّقون على نبني
             </Typography>
-            <Typography variant="h6" color="text.secondary">
+            <Typography variant="body1" color="text.secondary">
               تعرّف على بعض المتخصصين الذين راجع فريق نبني بياناتهم.
             </Typography>
           </Box>
-          <Button component={Link} href="/educators" variant="outlined" size="large" sx={{ borderRadius: 8 }}>
+          <Button component={Link} href="/educators" variant="outlined" size="large">
             عرض جميع المتخصصين
           </Button>
         </Box>
@@ -107,15 +118,12 @@ export default function FeaturedEducators({ educators }: { educators: EducatorDi
                         height: '100%',
                         display: 'flex',
                         flexDirection: 'column',
-                        borderRadius: '24px',
-                        bgcolor: '#fcfcfc', // extremely soft pastel tint
-                        boxShadow: '0 4px 12px rgba(0,0,0,0.03)',
-                        transition: 'all 0.25s ease',
+                        transition: 'background-color 0.2s ease, border-color 0.2s ease',
                         '&:hover': {
-                          transform: 'translateY(-8px)',
-                          boxShadow: '0 12px 24px rgba(0,0,0,0.1)',
-                          '& .card-avatar': { transform: 'scale(1.05)' }
-                        }
+                          bgcolor: 'm3.surfaceContainerLow',
+                          borderColor: 'm3.outline',
+                          '& .card-avatar': { transform: 'scale(1.05)' },
+                        },
                       }}
                     >
                       <CardContent sx={{ p: 3, flexGrow: 1 }}>
@@ -127,31 +135,31 @@ export default function FeaturedEducators({ educators }: { educators: EducatorDi
                               className="card-avatar"
                               src={educator.profile_image || undefined}
                               alt={fullName}
-                              sx={{ width: 80, height: 80, bgcolor: 'primary.main', fontSize: '1.75rem', transition: 'transform 0.25s ease', border: '3px solid white', boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }}
+                              sx={{ width: 80, height: 80, bgcolor: 'm3.primaryContainer', color: 'm3.onPrimaryContainer', fontSize: '1.75rem', transition: 'transform 0.25s ease' }}
                             >
                               {getInitial(fullName)}
                             </Avatar>
-                            <Box sx={{ position: 'absolute', bottom: 0, left: 0, bgcolor: 'white', borderRadius: '50%', display: 'flex' }} title="موثّق">
-                              <BadgeCheck size={24} color="#10b981" fill="white" aria-label="موثّق" />
+                            <Box sx={{ position: 'absolute', bottom: 0, left: 0, bgcolor: 'background.paper', color: 'primary.main', borderRadius: '50%', display: 'flex' }} title="موثّق">
+                              <BadgeCheck size={24} aria-label="موثّق" />
                             </Box>
                           </Box>
                         </Box>
 
                         {/* Header Info */}
-                        <Typography variant="h6" fontWeight="bold" align="center" gutterBottom>
+                        <Typography variant="h5" component="h3" align="center" gutterBottom>
                           {fullName}
                         </Typography>
 
                         <Stack direction="row" spacing={2} justifyContent="center" mt={2} mb={2} flexWrap="wrap">
                           {educator.governorate_name_ar && (
                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                              <MapPin size={16} color="#757575" />
+                              <Box component={MapPin} size={16} sx={{ color: 'text.secondary' }} />
                               <Typography variant="caption" color="text.secondary">{educator.governorate_name_ar}</Typography>
                             </Box>
                           )}
                           {educator.experience_years != null && (
                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                              <Briefcase size={16} color="#757575" />
+                              <Box component={Briefcase} size={16} sx={{ color: 'text.secondary' }} />
                               <Typography variant="caption" color="text.secondary">{educator.experience_years} سنوات خبرة</Typography>
                             </Box>
                           )}
@@ -194,14 +202,14 @@ export default function FeaturedEducators({ educators }: { educators: EducatorDi
           <IconButton
             onClick={scrollPrev}
             aria-label="السابق"
-            sx={{ position: 'absolute', top: '50%', right: -20, transform: 'translateY(-50%)', bgcolor: 'white', boxShadow: 2, display: { xs: 'none', md: 'flex' }, '&:hover': { bgcolor: 'grey.100' } }}
+            sx={{ ...arrowSx, right: -20 }}
           >
             <ChevronRight />
           </IconButton>
           <IconButton
             onClick={scrollNext}
             aria-label="التالي"
-            sx={{ position: 'absolute', top: '50%', left: -20, transform: 'translateY(-50%)', bgcolor: 'white', boxShadow: 2, display: { xs: 'none', md: 'flex' }, '&:hover': { bgcolor: 'grey.100' } }}
+            sx={{ ...arrowSx, left: -20 }}
           >
             <ChevronLeft />
           </IconButton>
@@ -218,7 +226,7 @@ export default function FeaturedEducators({ educators }: { educators: EducatorDi
                 width: selectedIndex === index ? 24 : 8,
                 height: 8,
                 borderRadius: 4,
-                bgcolor: selectedIndex === index ? 'primary.main' : 'grey.300',
+                bgcolor: selectedIndex === index ? 'primary.main' : 'm3.outlineVariant',
                 transition: 'all 0.3s ease',
                 cursor: 'pointer'
               }}
