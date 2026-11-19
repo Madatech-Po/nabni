@@ -2,11 +2,12 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { AppBar, Toolbar, Typography, Button, Box, Container, Drawer, IconButton, List, ListItemButton, ListItemText, Divider, Stack } from '@mui/material';
+import { AppBar, Toolbar, Button, Box, Container, Drawer, IconButton, List, ListItemButton, ListItemText, Divider, Stack } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import SignOutButton from './SignOutButton';
 import NotificationBell from '@/components/notifications/NotificationBell';
 import ThemeModeToggle from '@/components/theme/ThemeModeToggle';
+import Logo from '@/components/brand/Logo';
 import type { HeaderNotifications } from '@/components/notifications/headerNotifications';
 
 // One list for the desktop bar and the phone menu (NAB-99). `visitorsOnly` links are hidden
@@ -62,15 +63,7 @@ export default function GlobalHeader({ signedIn = false, notifications }: { sign
     <AppBar position="sticky" color="inherit" elevation={1} sx={{ borderBottom: '1px solid #eaeaea' }}>
       <Container maxWidth="xl">
         <Toolbar disableGutters sx={{ justifyContent: 'space-between', gap: 1 }}>
-          <Typography
-            variant="h6"
-            noWrap
-            component={Link}
-            href="/"
-            sx={{ mr: 2, fontWeight: 700, color: 'primary.main', textDecoration: 'none' }}
-          >
-            Nabni
-          </Typography>
+          <Logo href="/" size="sm" sx={{ mr: 2 }} />
 
           {/* Desktop navigation */}
           <Box component="nav" aria-label="القائمة الرئيسية" sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 3 }}>

@@ -4,6 +4,7 @@ import { createClient } from '@/utils/supabase/server';
 import AdminNav from '@/components/admin/AdminNav';
 import AdminAccountActions from '@/components/admin/AdminAccountActions';
 import ThemeModeToggle from '@/components/theme/ThemeModeToggle';
+import Logo from '@/components/brand/Logo';
 import { getHeaderNotifications } from '@/components/notifications/headerNotifications';
 
 // The middleware only guarantees a signed-in user; the role check lives here so every /admin
@@ -29,7 +30,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <Box component="header" sx={{ bgcolor: 'primary.main', color: 'primary.contrastText', py: 2 }}>
         <Container maxWidth="lg">
           <Stack direction={{ xs: 'column', md: 'row' }} spacing={{ xs: 1.5, md: 4 }} alignItems={{ md: 'center' }}>
-            <Typography variant="h6" fontWeight="bold" sx={{ whiteSpace: 'nowrap' }}>لوحة تحكم نبني</Typography>
+            <Stack direction="row" spacing={2} alignItems="center">
+              <Logo href="/admin" size="sm" />
+              <Typography variant="h6" fontWeight="bold" sx={{ whiteSpace: 'nowrap' }}>لوحة تحكم نبني</Typography>
+            </Stack>
             <AdminNav />
             <Box sx={{ flexGrow: 1 }} />
             <ThemeModeToggle sx={{ alignSelf: { xs: 'flex-start', md: 'center' } }} />

@@ -44,10 +44,10 @@ describe('GlobalHeader (NAB-93)', () => {
     expect(screen.queryByRole('link', { name: 'انضم كمتخصص' })).not.toBeInTheDocument();
   });
 
-  it('always links home from the logo', () => {
+  it('always links home from the يَنبوع wordmark (NAB-145)', () => {
     render(<GlobalHeader signedIn />);
 
-    expect(screen.getByRole('link', { name: 'Nabni' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'يَنبوع' })).toHaveAttribute('href', '/');
   });
 
   it('signs out and goes home', async () => {

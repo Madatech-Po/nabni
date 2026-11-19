@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- يَنبوع favicon: teal M3 primary surface, the ي initial, the gold (tertiary) water drop beside it. -->
+  <rect width="64" height="64" rx="16" fill="#157a68"/>
+  <text x="27" y="40" text-anchor="middle" font-family="'Playpen Sans Arabic', 'Cairo', 'Segoe UI', sans-serif" font-weight="800" font-size="40" fill="#ffffff">ي</text>
+  <path d="M48 36c-3 4-4.5 6.6-4.5 8.5a4.5 4.5 0 0 0 9 0c0-1.9-1.5-4.5-4.5-8.5z" fill="#f5c97d"/>
+</svg>

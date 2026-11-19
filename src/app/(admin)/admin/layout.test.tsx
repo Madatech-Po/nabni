@@ -43,6 +43,12 @@ describe('AdminLayout', () => {
     expect(screen.getByRole('button', { name: 'التبديل إلى الوضع الداكن' })).toBeInTheDocument();
   });
 
+  it('shows the يَنبوع wordmark, linking to the admin home (NAB-145)', async () => {
+    render(await AdminLayout({ children: <p>page</p> }));
+
+    expect(screen.getByRole('link', { name: 'يَنبوع' })).toHaveAttribute('href', '/admin');
+  });
+
   it('sends non-admins away before reading any notifications', async () => {
     mock = createSupabaseMock(() => ({ data: { role: 'parent', is_active: true } }));
 

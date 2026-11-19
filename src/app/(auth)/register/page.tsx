@@ -1,12 +1,16 @@
 import { Container, Typography, Paper, Box } from '@mui/material';
 import { Suspense } from 'react';
 import Link from 'next/link';
+import Logo from '@/components/brand/Logo';
 import RegisterForm from './RegisterForm';
 
 export default function RegisterPage() {
   return (
     <Container maxWidth="xs" sx={{ mt: 8, mb: 8 }}>
       <Paper elevation={3} sx={{ p: 4, borderRadius: 2, textAlign: 'center' }}>
+        <Box sx={{ mb: 2 }}>
+          <Logo href="/" size="md" />
+        </Box>
         <Typography variant="h5" component="h1" gutterBottom fontWeight="bold" color="primary">
           إنشاء حساب جديد
         </Typography>

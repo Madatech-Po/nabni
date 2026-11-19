@@ -21,8 +21,9 @@ const playpen = Playpen_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: "Nabni - Foundation Teachers",
-  description: "Connect with the best foundation teachers in Egypt",
+  title: "يَنبوع — معلمين ومختصين لطفلك",
+  description:
+    "يَنبوع يجمع الأسر في الخليج بمعلمين ومختصين موثّقين في التأسيس والنطق وصعوبات التعلم. اطلب ما يحتاجه طفلك واختر العرض الأنسب لك.",
 };
 
 export default function RootLayout({

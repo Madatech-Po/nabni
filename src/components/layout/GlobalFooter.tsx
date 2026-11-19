@@ -1,5 +1,6 @@
 import { Box, Container, Grid, Typography, Link as MuiLink } from '@mui/material';
 import Link from 'next/link';
+import Logo from '@/components/brand/Logo';
 
 export default function GlobalFooter() {
   return (
@@ -7,9 +8,9 @@ export default function GlobalFooter() {
       <Container maxWidth="lg">
         <Grid container spacing={4}>
           <Grid item xs={12} sm={4}>
-            <Typography variant="h6" color="primary" gutterBottom>
-              Nabni
-            </Typography>
+            <Box sx={{ mb: 1 }}>
+              <Logo href="/" size="sm" />
+            </Box>
             <Typography variant="body2" color="text.secondary">
               المنصة الأولى لربط أولياء الأمور بأفضل معلمي التأسيس في مصر.
             </Typography>

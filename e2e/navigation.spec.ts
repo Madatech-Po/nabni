@@ -14,7 +14,7 @@ for (const [role, pages] of [
       test(`${path} has the site header with home and dashboard links`, async ({ page }) => {
         await page.goto(path);
         const header = page.getByRole('banner');
-        await expect(header.getByRole('link', { name: 'Nabni' })).toHaveAttribute('href', '/');
+        await expect(header.getByRole('link', { name: 'يَنبوع' })).toHaveAttribute('href', '/');
         await expect(header.getByRole('link', { name: 'الرئيسية' })).toBeVisible();
         await expect(header.getByRole('link', { name: 'لوحتي' })).toBeVisible();
         await expect(header.getByRole('button', { name: 'تسجيل الخروج' })).toBeVisible();
