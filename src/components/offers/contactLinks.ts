@@ -1,9 +1,13 @@
-/** Egyptian mobile (01xxxxxxxxx) to the international digits WhatsApp expects (201xxxxxxxxx). */
+import { normalizePhone } from '@/utils/phone';
+
+/**
+ * A stored phone to the international digits wa.me expects (9665…, 2010…), or null (NAB-151).
+ * New numbers are saved as E.164; legacy rows may hold an Egyptian 01xxxxxxxxx or a bare 201xxxxxxxxx,
+ * so digits without + or 00 are also tried as an international number.
+ */
 export function toWhatsAppNumber(phone: string): string | null {
-  const digits = phone.replace(/\D/g, '');
-  if (/^01\d{9}$/.test(digits)) return `2${digits}`;
-  if (/^201\d{9}$/.test(digits)) return digits;
-  return null;
+  const e164 = normalizePhone(phone) ?? (/^[1-9][\d\s\-()]*$/.test(phone.trim()) ? normalizePhone(`+${phone.trim()}`) : null);
+  return e164 ? e164.slice(1) : null;
 }
 
 export function whatsAppLink(phone: string): string | null {

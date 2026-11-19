@@ -12,6 +12,14 @@ describe('ContactCard', () => {
     expect(screen.getByRole('link', { name: 'واتساب' })).toHaveAttribute('href', 'https://wa.me/201112345678');
   });
 
+  it('links a Gulf number saved as E.164 (NAB-151)', () => {
+    render(<ContactCard title="تواصل" contact={{ full_name: 'سارة', phone: '+966501234567', whatsapp_number: null }} />);
+
+    expect(screen.getByText('+966501234567')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'اتصال' })).toHaveAttribute('href', 'tel:+966501234567');
+    expect(screen.getByRole('link', { name: 'واتساب' })).toHaveAttribute('href', 'https://wa.me/966501234567');
+  });
+
   it('copes with a parent who has no phone yet', () => {
     render(<ContactCard title="تواصل" contact={{ full_name: 'أحمد', phone: null, whatsapp_number: null }} />);
 

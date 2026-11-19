@@ -13,13 +13,13 @@ import {
 import { updateEducatorProfile, uploadAvatar } from '@/services/profile';
 import type { EducatorGender } from '@/types/database';
 import { useRouter } from 'next/navigation';
+import { normalizePhone, PHONE_ERROR, PHONE_PLACEHOLDER, WHATSAPP_ERROR } from '@/utils/phone';
+import { ltrInput } from '@/utils/ltrInput';
 
 interface TeacherProfileFormProps {
   userId: string;
   defaultFullName: string;
 }
-
-const PHONE_PATTERN = /^01[0125]\d{8}$/;
 
 function toIds(values: string[]): number[] {
   return values.map((v) => parseInt(v, 10));
@@ -76,12 +76,14 @@ export default function TeacherProfileForm({ userId, defaultFullName }: TeacherP
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!PHONE_PATTERN.test(phone)) {
-      setError('رقم الهاتف غير صالح.');
+    const normalizedPhone = normalizePhone(phone);
+    if (!normalizedPhone) {
+      setError(PHONE_ERROR);
       return;
     }
-    if (whatsapp && !PHONE_PATTERN.test(whatsapp)) {
-      setError('رقم الواتساب غير صالح.');
+    const normalizedWhatsapp = whatsapp.trim() ? normalizePhone(whatsapp) : null;
+    if (whatsapp.trim() && !normalizedWhatsapp) {
+      setError(WHATSAPP_ERROR);
       return;
     }
     if (subjectIds.length === 0 || levelIds.length === 0) {
@@ -105,8 +107,8 @@ export default function TeacherProfileForm({ userId, defaultFullName }: TeacherP
         userId,
         {
           full_name: fullName.trim(),
-          phone,
-          whatsapp_number: whatsapp || null,
+          phone: normalizedPhone,
+          whatsapp_number: normalizedWhatsapp,
           governorate_id: parseInt(governorateId, 10),
           bio,
           experience_years: Number(experience),
@@ -171,12 +173,14 @@ export default function TeacherProfileForm({ userId, defaultFullName }: TeacherP
           variant="outlined"
           fullWidth required
           helperText="لن يظهر للزوار، يُشارك فقط بعد قبول عرضك"
+          placeholder={PHONE_PLACEHOLDER} inputProps={ltrInput}
           value={phone} onChange={(e) => setPhone(e.target.value)} disabled={saving}
         />
         <TextField
           label="رقم الواتساب (اختياري)"
           variant="outlined"
           fullWidth
+          placeholder={PHONE_PLACEHOLDER} inputProps={ltrInput}
           value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} disabled={saving}
         />
       </Box>

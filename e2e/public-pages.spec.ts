@@ -12,8 +12,9 @@ const pages: { path: string; heading: string | null }[] = [
   { path: '/register', heading: 'إنشاء حساب جديد' },
 ];
 
-// Egyptian mobile numbers, with or without the +20 / 20 prefix.
-const PHONE_RE = /(?:\+?20)?01[0125]\d{8}/;
+// Egyptian mobile numbers, with or without the +20 / 20 prefix, and Gulf mobiles as saved since
+// NAB-151 (E.164: +966 / +971 5x…, +965 / +974 / +973 / +968 and 8 digits).
+const PHONE_RE = /(?:\+?20)?01[0125]\d{8}|\+(?:966|971)5\d{8}|\+(?:965|974|973|968)\d{8}/;
 
 function collectErrors(page: Page): string[] {
   const errors: string[] = [];

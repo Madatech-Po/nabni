@@ -5,6 +5,8 @@ import { Box, Button, TextField, Typography, Alert, FormControl, InputLabel, Sel
 import { getGovernorates, Governorate } from '@/services/lookups';
 import { updateParentProfile } from '@/services/profile';
 import { useRouter } from 'next/navigation';
+import { normalizePhone, PHONE_ERROR, PHONE_PLACEHOLDER } from '@/utils/phone';
+import { ltrInput } from '@/utils/ltrInput';
 
 interface ParentProfileFormProps {
   userId: string;
@@ -37,8 +39,9 @@ export default function ParentProfileForm({ userId }: ParentProfileFormProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!phone.match(/^01[0-2,5]\d{8}$/)) {
-      setError('رقم الهاتف غير صالح. يجب أن يكون رقم مصري من 11 رقماً.');
+    const normalizedPhone = normalizePhone(phone);
+    if (!normalizedPhone) {
+      setError(PHONE_ERROR);
       return;
     }
     
@@ -47,7 +50,7 @@ export default function ParentProfileForm({ userId }: ParentProfileFormProps) {
 
     try {
       await updateParentProfile(userId, {
-        phone,
+        phone: normalizedPhone,
         governorate_id: parseInt(governorateId),
         city,
       });
@@ -75,7 +78,8 @@ export default function ParentProfileForm({ userId }: ParentProfileFormProps) {
         value={phone}
         onChange={(e) => setPhone(e.target.value)}
         disabled={saving}
-        placeholder="مثال: 01012345678"
+        placeholder={PHONE_PLACEHOLDER}
+        inputProps={ltrInput}
       />
 
       <FormControl fullWidth required disabled={saving}>
