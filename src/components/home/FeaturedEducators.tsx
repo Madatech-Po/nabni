@@ -153,13 +153,13 @@ export default function FeaturedEducators({ educators }: { educators: EducatorDi
                         <Stack direction="row" spacing={2} justifyContent="center" mt={2} mb={2} flexWrap="wrap">
                           {educator.governorate_name_ar && (
                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                              <Box component={MapPin} size={16} sx={{ color: 'text.secondary' }} />
+                              <Box component="span" sx={{ display: 'inline-flex', color: 'text.secondary' }}><MapPin size={16} aria-hidden /></Box>
                               <Typography variant="caption" color="text.secondary">{educator.governorate_name_ar}</Typography>
                             </Box>
                           )}
                           {educator.experience_years != null && (
                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                              <Box component={Briefcase} size={16} sx={{ color: 'text.secondary' }} />
+                              <Box component="span" sx={{ display: 'inline-flex', color: 'text.secondary' }}><Briefcase size={16} aria-hidden /></Box>
                               <Typography variant="caption" color="text.secondary">{educator.experience_years} سنوات خبرة</Typography>
                             </Box>
                           )}
