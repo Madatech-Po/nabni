@@ -90,10 +90,11 @@ test.describe('home search (NAB-130)', () => {
 
   test('Enter searches the directory and the results match the term', async ({ page }) => {
     // Search by the name of a real educator from the directory, so there is always a match.
+    // Card names are h3 since the Yanboo design (NAB-147).
     const directory = await page.context().newPage();
     await directory.goto('/educators');
     await directory.waitForLoadState('load');
-    const names = await directory.locator('.MuiCard-root h6').allInnerTexts();
+    const names = await directory.locator('.MuiCard-root h3').allInnerTexts();
     const total = names.length;
     await directory.close();
     test.skip(total === 0, 'no educators in the directory');
