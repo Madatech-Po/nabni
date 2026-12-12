@@ -1,8 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import tokens from '../../docs/design-system/tokens.json';
-import { getContrastRatio } from '@mui/material/styles';
-import theme, { cssVarsTheme, darkTheme, lightTheme, mixHex, paletteFor } from './theme';
+import { createTheme, getContrastRatio } from '@mui/material/styles';
+import { cssVarsTheme, mixHex, paletteFor, sharedThemeOptions } from './theme';
 import { m3Dark, m3Light } from './tokens';
+
+// The palettes the app renders: both schemes of the CSS-variables theme (NAB-166).
+const rendered = {
+  light: { palette: cssVarsTheme.colorSchemes.light.palette },
+  dark: { palette: cssVarsTheme.colorSchemes.dark.palette },
+};
+// Plain themes with resolved colours, to call the style override functions in their non-CSS-variable branch.
+const lightTheme = createTheme({ ...sharedThemeOptions, palette: paletteFor('light') });
+const darkTheme = createTheme({ ...sharedThemeOptions, palette: paletteFor('dark') });
 
 const camel = (name: string) => name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
 
@@ -14,13 +23,13 @@ describe('M3 colour roles (NAB-142)', () => {
   });
 
   it('exposes every role on palette.m3 in both modes', () => {
-    expect(lightTheme.palette.m3).toEqual(m3Light);
-    expect(darkTheme.palette.m3).toEqual(m3Dark);
+    expect(rendered.light.palette.m3).toEqual(m3Light);
+    expect(rendered.dark.palette.m3).toEqual(m3Dark);
   });
 
   it.each([
-    ['light', lightTheme, m3Light],
-    ['dark', darkTheme, m3Dark],
+    ['light', rendered.light, m3Light],
+    ['dark', rendered.dark, m3Dark],
   ] as const)('maps the %s scheme onto the MUI palette', (mode, t, m3) => {
     expect(t.palette.mode).toBe(mode);
     expect(t.palette.primary.main).toBe(m3.primary);
@@ -44,8 +53,8 @@ describe('M3 colour roles (NAB-142)', () => {
 
   // A hovered contained button is painted with `dark` (NAB-165): it must change and keep the text readable.
   it.each([
-    ['light', lightTheme],
-    ['dark', darkTheme],
+    ['light', rendered.light],
+    ['dark', rendered.dark],
   ] as const)('the %s hover shades differ from main and keep 4.5:1 text contrast', (_mode, t) => {
     for (const key of ['primary', 'secondary', 'tertiary', 'error'] as const) {
       const { main, dark, contrastText } = t.palette[key];
@@ -55,8 +64,8 @@ describe('M3 colour roles (NAB-142)', () => {
   });
 
   it('puts paper on surface-container-lowest (light) and surface-container (dark)', () => {
-    expect(lightTheme.palette.background.paper).toBe(m3Light.surfaceContainerLowest);
-    expect(darkTheme.palette.background.paper).toBe(m3Dark.surfaceContainer);
+    expect(rendered.light.palette.background.paper).toBe(m3Light.surfaceContainerLowest);
+    expect(rendered.dark.palette.background.paper).toBe(m3Dark.surfaceContainer);
   });
 
   it('drops the old primary.50/100 tints (NAB-116)', () => {
@@ -65,9 +74,8 @@ describe('M3 colour roles (NAB-142)', () => {
     expect(primary[100]).toBeUndefined();
   });
 
-  it('defaults to the light theme, right to left', () => {
-    expect(theme).toBe(lightTheme);
-    expect(theme.direction).toBe('rtl');
+  it('renders right to left', () => {
+    expect(cssVarsTheme.direction).toBe('rtl');
   });
 });
 

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
+import { renderWithTheme as render } from '@/test/renderWithTheme';
 
 let user: { id: string } | null = null;
 const getHeaderNotifications = vi.fn(async () => ({

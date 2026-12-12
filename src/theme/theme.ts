@@ -1,5 +1,4 @@
 import {
-  createTheme,
   experimental_extendTheme as extendTheme,
   type PaletteOptions,
   type Theme,
@@ -214,9 +213,6 @@ export const sharedThemeOptions: Omit<ThemeOptions, 'palette'> = {
   },
 };
 
-export const lightTheme = createTheme({ ...sharedThemeOptions, palette: paletteFor('light') });
-export const darkTheme = createTheme({ ...sharedThemeOptions, palette: paletteFor('dark') });
-
 /**
  * The app theme (NAB-143): both schemes as CSS variables, so the server renders one stylesheet and
  * the colour scheme switches on <html data-mui-color-scheme> without a flash or a re-render.
@@ -228,5 +224,3 @@ export const cssVarsTheme = extendTheme({
     dark: { palette: paletteFor('dark') },
   },
 } as Parameters<typeof extendTheme>[0]);
-
-export default lightTheme;

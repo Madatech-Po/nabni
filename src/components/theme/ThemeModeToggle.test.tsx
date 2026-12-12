@@ -43,6 +43,8 @@ describe('ThemeModeToggle (NAB-143)', () => {
 
     expect(await screen.findByRole('button', { name: TO_DARK_LABEL })).toBeInTheDocument();
     expect(document.documentElement).toHaveAttribute('data-mui-color-scheme', 'light');
+    // Only one button is exposed at a time; CSS hides the other from the first paint (NAB-166).
+    expect(screen.queryByRole('button', { name: TO_LIGHT_LABEL })).not.toBeInTheDocument();
   });
 
   it('follows a dark device by default and offers light mode', async () => {
@@ -51,6 +53,7 @@ describe('ThemeModeToggle (NAB-143)', () => {
 
     expect(await screen.findByRole('button', { name: TO_LIGHT_LABEL })).toBeInTheDocument();
     expect(document.documentElement).toHaveAttribute('data-mui-color-scheme', 'dark');
+    await waitFor(() => expect(screen.queryByRole('button', { name: TO_DARK_LABEL })).not.toBeInTheDocument());
   });
 
   it('switches to dark and remembers the choice', async () => {

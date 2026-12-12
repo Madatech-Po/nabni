@@ -32,17 +32,17 @@ function AccountActions({ signedIn, stacked = false }: { signedIn: boolean; stac
     <Stack direction={stacked ? 'column' : 'row'} spacing={1}>
       {signedIn ? (
         <>
-          <Button component={Link} href="/dashboard" variant="contained" color="primary" sx={{ whiteSpace: 'nowrap' }}>
+          <Button component={Link} href="/dashboard" variant="contained" color="primary" sx={{ whiteSpace: 'nowrap', px: { md: 2, lg: 3 } }}>
             لوحتي
           </Button>
           <SignOutButton />
         </>
       ) : (
         <>
-          <Button component={Link} href="/login" variant="outlined" color="primary" sx={{ whiteSpace: 'nowrap' }}>
+          <Button component={Link} href="/login" variant="outlined" color="primary" sx={{ whiteSpace: 'nowrap', px: { md: 2, lg: 3 } }}>
             تسجيل الدخول
           </Button>
-          <Button component={Link} href="/register" variant="contained" color="primary" sx={{ whiteSpace: 'nowrap' }}>
+          <Button component={Link} href="/register" variant="contained" color="primary" sx={{ whiteSpace: 'nowrap', px: { md: 2, lg: 3 } }}>
             إنشاء حساب
           </Button>
         </>
@@ -50,6 +50,11 @@ function AccountActions({ signedIn, stacked = false }: { signedIn: boolean; stac
     </Stack>
   );
 }
+
+// Between 900 and 1199px the nav links sit tighter and a little smaller, and the highlighted
+// "join as educator" link (also in the hero and the phone menu) waits for 1200px, so the bar fits
+// without scrolling sideways (NAB-166).
+const DENSE_NAV = { px: { md: 1, lg: 1.5 }, fontSize: { md: '13px', lg: '14px' } } as const;
 
 /**
  * `signedIn` swaps the login/register buttons for the dashboard link and sign-out (NAB-93).
@@ -66,7 +71,7 @@ export default function GlobalHeader({ signedIn = false, notifications }: { sign
           <Logo href="/" size="sm" sx={{ mr: 2 }} />
 
           {/* Desktop navigation */}
-          <Box component="nav" aria-label="القائمة الرئيسية" sx={{ display: { xs: 'none', lg: 'flex' }, alignItems: 'center', gap: 1 }}>
+          <Box component="nav" aria-label="القائمة الرئيسية" sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: { md: 0, lg: 1 } }}>
             {links.map((link) =>
               'highlight' in link && link.highlight ? (
                 <Button
@@ -74,12 +79,12 @@ export default function GlobalHeader({ signedIn = false, notifications }: { sign
                   component={Link}
                   href={link.href}
                   startIcon={capIcon}
-                  sx={{ color: 'm3.onPrimaryContainer', bgcolor: 'm3.primaryContainer', px: 2, whiteSpace: 'nowrap', '&:hover': { bgcolor: 'm3.primaryContainer', filter: 'brightness(0.96)' } }}
+                  sx={{ ...DENSE_NAV, display: { md: 'none', lg: 'inline-flex' }, color: 'm3.onPrimaryContainer', bgcolor: 'm3.primaryContainer', whiteSpace: 'nowrap', '&:hover': { bgcolor: 'm3.primaryContainer', filter: 'brightness(0.96)' } }}
                 >
                   {link.label}
                 </Button>
               ) : (
-                <Button key={link.href} component={Link} href={link.href} sx={{ color: 'text.primary', fontWeight: 600, whiteSpace: 'nowrap' }}>
+                <Button key={link.href} component={Link} href={link.href} sx={{ ...DENSE_NAV, color: 'text.primary', fontWeight: 600, whiteSpace: 'nowrap' }}>
                   {link.label}
                 </Button>
               ),
@@ -87,8 +92,8 @@ export default function GlobalHeader({ signedIn = false, notifications }: { sign
           </Box>
 
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            {/* Light/dark (NAB-143): in the bar on desktop, inside the menu on smaller screens. */}
-            <ThemeModeToggle sx={{ display: { xs: 'none', lg: 'inline-flex' } }} />
+            {/* Light/dark (NAB-143): in the bar from 900px, inside the menu on smaller screens. */}
+            <ThemeModeToggle sx={{ display: { xs: 'none', md: 'inline-flex' } }} />
             {signedIn && (
               <NotificationBell
                 unreadCount={notifications?.unreadCount ?? 0}
@@ -104,7 +109,7 @@ export default function GlobalHeader({ signedIn = false, notifications }: { sign
               aria-label="القائمة"
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen(true)}
-              sx={{ display: { xs: 'inline-flex', lg: 'none' } }}
+              sx={{ display: { xs: 'inline-flex', md: 'none' } }}
             >
               <MenuIcon />
             </IconButton>

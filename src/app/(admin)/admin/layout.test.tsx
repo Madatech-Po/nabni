@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
+import { renderWithTheme as render } from '@/test/renderWithTheme';
 import { createSupabaseMock } from '@/test/supabaseMock';
 
 let user: { id: string } | null = { id: 'admin1' };
