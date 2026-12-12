@@ -36,7 +36,7 @@ describe('privacy and terms pages', () => {
     render(<Page />);
 
     if (LEGAL_DRAFT) {
-      expect(screen.getByRole('alert')).toHaveTextContent(LEGAL_DRAFT_NOTICE);
+      expect(screen.getByRole('note')).toHaveTextContent(LEGAL_DRAFT_NOTICE);
     } else {
       expect(screen.queryByText(LEGAL_DRAFT_NOTICE)).not.toBeInTheDocument();
     }

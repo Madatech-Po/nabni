@@ -39,14 +39,16 @@ function toLatinDigits(input: string): string {
 
 /**
  * A Gulf (SA, AE, KW, QA, BH, OM) or Egyptian mobile as E.164, or null if it is not one.
- * Accepts +CC… or 00CC…, and the local 01x… form for Egypt (existing educators). Spaces, dashes,
- * dots, parentheses and direction marks are ignored and Arabic-Indic digits are converted. Gulf
+ * Accepts +CC… or 00CC… (with or without one trunk 0 after the code), and the local 01x… form for Egypt (existing educators). Spaces, dashes,
+ * dots, parentheses and direction/bidi control marks are ignored and Arabic-Indic digits are converted. Gulf
  * numbers need their country code: a local 05x… could be Saudi or Emirati, and a bare 8-digit number
  * could be any of KW/QA/BH/OM.
  */
 export function normalizePhone(input: string | null | undefined): string | null {
   if (!input) return null;
-  const compact = toLatinDigits(input).replace(/[\s\-().‎‏]/g, '');
+  // Direction marks (LRM/RLM, ALM), bidi embeddings/overrides and isolates come along when a number is
+  // copied out of Arabic text; they are invisible, so drop them with the separators.
+  const compact = toLatinDigits(input).replace(/[\s\-().\u200E\u200F\u061C\u202A-\u202E\u2066-\u2069]/g, '');
 
   let international: string;
   if (/^\+\d+$/.test(compact)) international = compact.slice(1);
@@ -57,8 +59,12 @@ export function normalizePhone(input: string | null | undefined): string | null 
     return rule ? `+${rule.code}${national}` : null;
   } else return null;
 
-  const rule = MOBILE_RULES.find(
-    (r) => international.startsWith(r.code) && r.national.test(international.slice(r.code.length)),
-  );
-  return rule ? `+${international}` : null;
+  for (const rule of MOBILE_RULES) {
+    if (!international.startsWith(rule.code)) continue;
+    const rest = international.slice(rule.code.length);
+    if (rule.national.test(rest)) return `+${rule.code}${rest}`;
+    // A single trunk 0 typed after the country code (+966 050…, +20 010…) is dropped.
+    if (rest.startsWith('0') && rule.national.test(rest.slice(1))) return `+${rule.code}${rest.slice(1)}`;
+  }
+  return null;
 }

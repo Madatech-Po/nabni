@@ -14,7 +14,9 @@ export default function LegalPage({ document, draft = LEGAL_DRAFT }: LegalPagePr
     <Container maxWidth="md" sx={{ py: 8 }}>
       {draft && (
         // Tertiary container roles (not MUI's fixed warning orange) so the banner reads well in dark and light mode.
+        // role="note": a static notice, not an assertive live region like MUI's default role="alert".
         <Alert
+          role="note"
           severity="warning"
           sx={{
             mb: 4,
@@ -46,7 +48,8 @@ export default function LegalPage({ document, draft = LEGAL_DRAFT }: LegalPagePr
             {index + 1}. {section.title}
           </Typography>
           {section.items && (
-            <Box component="ul" sx={{ pr: 3, pl: 0, my: 1 }}>
+            // stylis-plugin-rtl flips left/right, so pl here renders as padding-right in RTL (the bullet side).
+            <Box component="ul" sx={{ pl: 3, pr: 0, my: 1 }}>
               {section.items.map((item) => (
                 <Typography key={item} component="li" variant="body1" sx={{ mb: 1 }}>
                   {item}

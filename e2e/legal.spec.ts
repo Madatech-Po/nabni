@@ -21,7 +21,7 @@ for (const { path, heading } of legalPages) {
     await expect(page.locator('h1')).toHaveText(heading);
     await expect(page.getByText(/^آخر تحديث:/)).toBeVisible();
     // The banner is on while LEGAL_DRAFT is true; drop this check when the final text goes live.
-    await expect(page.getByRole('alert').filter({ hasText: DRAFT_NOTICE })).toBeVisible();
+    await expect(page.getByRole('note').filter({ hasText: DRAFT_NOTICE })).toBeVisible();
 
     await page.waitForLoadState('load'); // not networkidle: Next keeps prefetching links
     expect(errors).toEqual([]);

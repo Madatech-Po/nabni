@@ -7,18 +7,20 @@
 -- NAB: NAB-155
 --
 -- Access rules: unchanged (governorates stay readable by everyone, no client writes).
--- NOTE: drops two constraints (no data is removed); held for approval, not applied with 028.
+-- NOTE: drops two constraints (no data is removed); applied on 2026-12-12 after the user's approval.
 
 ALTER TABLE public.governorates DROP CONSTRAINT IF EXISTS governorates_name_ar_key;
 ALTER TABLE public.governorates DROP CONSTRAINT IF EXISTS governorates_name_en_key;
 
 DO $$
 BEGIN
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'governorates_country_name_ar_key') THEN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'governorates_country_name_ar_key'
+                 AND conrelid = 'public.governorates'::regclass) THEN
     ALTER TABLE public.governorates
       ADD CONSTRAINT governorates_country_name_ar_key UNIQUE (country_id, name_ar);
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'governorates_country_name_en_key') THEN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'governorates_country_name_en_key'
+                 AND conrelid = 'public.governorates'::regclass) THEN
     ALTER TABLE public.governorates
       ADD CONSTRAINT governorates_country_name_en_key UNIQUE (country_id, name_en);
   END IF;

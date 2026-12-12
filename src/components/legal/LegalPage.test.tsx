@@ -31,13 +31,13 @@ describe('LegalPage (NAB-159)', () => {
   it('shows the draft banner while the text is a draft', () => {
     render(<LegalPage document={document} draft />);
 
-    expect(screen.getByRole('alert')).toHaveTextContent(LEGAL_DRAFT_NOTICE);
+    expect(screen.getByRole('note')).toHaveTextContent(LEGAL_DRAFT_NOTICE);
   });
 
   it('hides the draft banner once the text is final', () => {
     render(<LegalPage document={document} draft={false} />);
 
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.queryByRole('note')).not.toBeInTheDocument();
     expect(screen.queryByText(LEGAL_DRAFT_NOTICE)).not.toBeInTheDocument();
   });
 
