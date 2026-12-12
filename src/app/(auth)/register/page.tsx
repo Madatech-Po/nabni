@@ -1,4 +1,4 @@
-import { Container, Typography, Paper, Box } from '@mui/material';
+import { Container, Typography, Paper, Box, Link as MuiLink } from '@mui/material';
 import { Suspense } from 'react';
 import Link from 'next/link';
 import Logo from '@/components/brand/Logo';
@@ -26,9 +26,9 @@ export default function RegisterPage() {
         <Box mt={3}>
           <Typography variant="body2">
             لديك حساب بالفعل؟{' '}
-            <Link href="/login" style={{ color: 'var(--md-sys-color-primary)', fontWeight: 700, textDecoration: 'none' }}>
+            <MuiLink component={Link} href="/login" underline="hover" fontWeight={700}>
               تسجيل الدخول
-            </Link>
+            </MuiLink>
           </Typography>
         </Box>
       </Paper>

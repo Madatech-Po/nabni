@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Box, Button, TextField, Typography, Alert } from '@mui/material';
+import { Box, Button, TextField, Typography, Alert, Link as MuiLink } from '@mui/material';
 import { createClient } from '@/utils/supabase/client';
 import { ltrInput } from '@/utils/ltrInput';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -117,9 +117,9 @@ export default function LoginForm() {
         disabled={loading}
       />
       <Typography variant="body2" sx={{ textAlign: 'start' }}>
-        <Link href="/forgot-password" style={{ color: 'var(--md-sys-color-primary)', textDecoration: 'none' }}>
+        <MuiLink component={Link} href="/forgot-password" underline="hover">
           نسيت كلمة المرور؟
-        </Link>
+        </MuiLink>
       </Typography>
       <Button variant="contained" size="large" type="submit" fullWidth sx={{ mt: 2 }} disabled={loading}>
         {loading ? 'جاري الدخول...' : 'دخول'}

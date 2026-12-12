@@ -1,4 +1,4 @@
-import { Container, Typography, Paper, Box } from '@mui/material';
+import { Container, Typography, Paper, Box, Link as MuiLink } from '@mui/material';
 import Link from 'next/link';
 import ForgotPasswordForm from './ForgotPasswordForm';
 
@@ -18,9 +18,9 @@ export default function ForgotPasswordPage() {
         <Box mt={3}>
           <Typography variant="body2">
             تذكرت كلمة المرور؟{' '}
-            <Link href="/login" style={{ color: 'var(--md-sys-color-primary)', fontWeight: 700, textDecoration: 'none' }}>
+            <MuiLink component={Link} href="/login" underline="hover" fontWeight={700}>
               تسجيل الدخول
-            </Link>
+            </MuiLink>
           </Typography>
         </Box>
       </Paper>

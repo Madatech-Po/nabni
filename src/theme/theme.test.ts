@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import tokens from '../../docs/design-system/tokens.json';
-import theme, { cssVarsTheme, darkTheme, lightTheme, paletteFor } from './theme';
+import { getContrastRatio } from '@mui/material/styles';
+import theme, { cssVarsTheme, darkTheme, lightTheme, mixHex, paletteFor } from './theme';
 import { m3Dark, m3Light } from './tokens';
 
 const camel = (name: string) => name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
@@ -34,6 +35,23 @@ describe('M3 colour roles (NAB-142)', () => {
     expect(t.palette.text.primary).toBe(m3.onSurface);
     expect(t.palette.text.secondary).toBe(m3.onSurfaceVariant);
     expect(t.palette.divider).toBe(m3.outlineVariant);
+  });
+
+  it('mixes hex colours', () => {
+    expect(mixHex('#000000', '#ffffff', 0.5)).toBe('#808080');
+    expect(mixHex('#157a68', '#ffffff', 0)).toBe('#157a68');
+  });
+
+  // A hovered contained button is painted with `dark` (NAB-165): it must change and keep the text readable.
+  it.each([
+    ['light', lightTheme],
+    ['dark', darkTheme],
+  ] as const)('the %s hover shades differ from main and keep 4.5:1 text contrast', (_mode, t) => {
+    for (const key of ['primary', 'secondary', 'tertiary', 'error'] as const) {
+      const { main, dark, contrastText } = t.palette[key];
+      expect(dark, key).not.toBe(main);
+      expect(getContrastRatio(dark, contrastText), key).toBeGreaterThanOrEqual(4.5);
+    }
   });
 
   it('puts paper on surface-container-lowest (light) and surface-container (dark)', () => {

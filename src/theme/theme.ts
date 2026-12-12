@@ -51,15 +51,26 @@ export type ColorMode = 'light' | 'dark';
 
 export const schemes: Record<ColorMode, M3Scheme> = { light: m3Light, dark: m3Dark };
 
+/** `base` with `amount` (0–1) of `over` mixed in, as #rrggbb; both inputs are #rrggbb. */
+export function mixHex(base: string, over: string, amount: number): string {
+  const channel = (hex: string, i: number) => parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16);
+  return `#${[0, 1, 2]
+    .map((i) => Math.round(channel(base, i) * (1 - amount) + channel(over, i) * amount).toString(16).padStart(2, '0'))
+    .join('')}`;
+}
+
 /** The MUI palette for one M3 scheme. */
 export function paletteFor(mode: ColorMode): PaletteOptions {
   const m3 = schemes[mode];
-  // M3 has no light/dark variants; containers stand in for the shades MUI expects.
+  // M3 has no light/dark variants. MUI paints a hovered contained button with `dark`, so `dark` must
+  // be a visible change that keeps the button text readable (NAB-165): in dark mode the M3 state layer
+  // (main + 8% of its dark on-colour); in light mode the on-colours are white, which would wash the
+  // text out, so the hover darkens by 12% instead. `light` is the container tint.
   const color = (main: string, contrastText: string, container: string) => ({
     main,
     contrastText,
-    light: mode === 'light' ? container : main,
-    dark: mode === 'light' ? main : container,
+    light: container,
+    dark: mode === 'dark' ? mixHex(main, contrastText, 0.08) : mixHex(main, '#000000', 0.12),
   });
   return {
     mode,
