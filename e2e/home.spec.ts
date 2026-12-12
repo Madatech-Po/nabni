@@ -38,7 +38,8 @@ test('the stats section shows real counts or is hidden', async ({ page }) => {
 
   // No blacklist of the old mock values: a real count can legitimately be 850. The old
   // counters are ruled out by their shape below ("850+", "4.9" never match).
-  const numbers = stats.locator('h3');
+  // Each number is a display-size paragraph (M3 restyle, NAB-144), not a heading.
+  const numbers = stats.locator('.MuiTypography-h2');
   const count = await numbers.count();
   expect(count).toBeGreaterThan(0);
   expect(count).toBeLessThanOrEqual(4);
@@ -75,7 +76,7 @@ test('latest requests shows real request cards or nothing', async ({ page }) => 
 test('a service card opens the directory filtered to that service (NAB-129)', async ({ page }) => {
   const card = page.locator('a[href^="/educators?subject="]').first();
   await expect(card).toBeVisible();
-  const name = (await card.locator('h6').innerText()).trim();
+  const name = (await card.locator('h3').innerText()).trim();
 
   await card.click();
 

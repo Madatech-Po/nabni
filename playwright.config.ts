@@ -14,6 +14,8 @@ const baseURL = `http://localhost:${port}`;
 // instead of Playwright's bundled Chromium, and E2E_SLOWMO=<ms> pauses between actions.
 const channel = process.env.E2E_BROWSER || undefined;
 const slowMo = Number(process.env.E2E_SLOWMO ?? 0);
+// E2E_COLOR_SCHEME=dark runs the whole suite on a device set to dark mode (NAB-147); light by default.
+const colorScheme = process.env.E2E_COLOR_SCHEME === 'dark' ? 'dark' : 'light';
 
 export default defineConfig({
   testDir: './e2e',
@@ -32,6 +34,7 @@ export default defineConfig({
     baseURL,
     locale: 'ar-EG',
     timezoneId: 'Africa/Cairo',
+    colorScheme,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     channel,
