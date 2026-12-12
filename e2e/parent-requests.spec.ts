@@ -59,7 +59,8 @@ test.describe('parent request flow', () => {
     // Edit
     await page.goto('/parent/requests');
     await myCard.getByRole('link', { name: 'تعديل' }).click();
-    await expect(page).toHaveURL(/\/parent\/requests\/[0-9a-f-]+\/edit$/);
+    // The dev server compiles the edit page on its first visit, which has taken over 10 s.
+    await expect(page).toHaveURL(/\/parent\/requests\/[0-9a-f-]+\/edit$/, { timeout: 30_000 });
     const edited = `${marker} — معدّل: المتابعة مرتين في الأسبوع بدلاً من مرة واحدة فقط.`;
     await page.getByLabel(/^وصف الطلب/).fill(edited);
     await page.getByRole('button', { name: 'حفظ التعديلات' }).click();

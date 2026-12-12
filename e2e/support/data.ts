@@ -35,7 +35,9 @@ export async function clientAs(role: Role): Promise<{ supabase: SupabaseClient<D
 }
 
 async function firstId(supabase: SupabaseClient<Database>, table: 'service_categories' | 'teaching_places' | 'governorates') {
-  const { data, error } = await supabase.from(table).select('id').order('id').limit(1).single();
+  // Active rows only, as the app's pickers show them: since NAB-155 the Egyptian governorates (the
+  // lowest ids) are inactive, and e2e requests should land in a Gulf region like real ones.
+  const { data, error } = await supabase.from(table).select('id').eq('is_active', true).order('id').limit(1).single();
   if (error || !data) throw new Error(`no ${table}: ${error?.message}`);
   return data.id;
 }
