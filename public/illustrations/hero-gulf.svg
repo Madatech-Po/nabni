@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="معلمة تعلّم طفلًا الحروف العربية"><title>معلمة تعلّم طفلًا الحروف العربية</title><defs>
+  <pattern id="shemagh" width="9" height="9" patternUnits="userSpaceOnUse">
+    <rect width="9" height="9" fill="#ffffff"/>
+    <path d="M0 4.5h9M4.5 0v9" stroke="#c0392b" stroke-width="1.8"/>
+    <rect x="3.2" y="3.2" width="2.6" height="2.6" fill="#c0392b"/>
+  </pattern>
+</defs>
+    
+    <path d="M150 400 V240 Q150 70 320 44.5 Q490 70 490 240 V400Z" fill="#ffffff" opacity=".35"/>
+    <path d="M164 400 V246 Q164 86 320 74 Q476 86 476 246 V400" fill="none" stroke="#ffffff" stroke-width="4" opacity=".55"/>
+    <circle cx="381.20000000000005" cy="223" r="30.599999999999998" fill="#f5c97d" opacity=".9"/>
+    <g transform="translate(272.4 400) scale(1.3076923076923077)"><g opacity="0.45">
+    <path d="M-4 0 Q-10 -60 2 -120 L10 -118 Q0 -60 6 0Z" fill="#157a68"/>
+    <path d="M4 -118 Q-30 -140 -62 -120 Q-30 -128 4 -112Z" fill="#157a68"/>
+    <path d="M4 -118 Q38 -142 70 -118 Q36 -126 4 -112Z" fill="#157a68"/>
+    <path d="M4 -120 Q-14 -160 -44 -168 Q-14 -150 0 -116Z" fill="#157a68"/>
+    <path d="M4 -120 Q24 -160 54 -164 Q24 -148 8 -116Z" fill="#157a68"/>
+    <path d="M4 -118 Q-36 -112 -54 -84 Q-30 -104 2 -112Z" fill="#157a68"/>
+    <path d="M6 -118 Q44 -110 60 -82 Q36 -102 6 -112Z" fill="#157a68"/>
+  </g></g>
+    <path d="M164 382 Q320 360 476 382 V400 H164Z" fill="#f3e3c3" opacity=".7"/>
+    <g transform="translate(70 90)" opacity="0.9"><rect x="-12" y="-12" width="24" height="24" fill="#f5c97d"/><rect x="-12" y="-12" width="24" height="24" fill="#f5c97d" transform="rotate(45)"/></g><g transform="translate(585 70)" opacity="0.7"><rect x="-9" y="-9" width="18" height="18" fill="#ffffff"/><rect x="-9" y="-9" width="18" height="18" fill="#ffffff" transform="rotate(45)"/></g><g transform="translate(600 300)" opacity="0.8"><rect x="-7" y="-7" width="14" height="14" fill="#f5c97d"/><rect x="-7" y="-7" width="14" height="14" fill="#f5c97d" transform="rotate(45)"/></g>
+    <g transform="translate(460 250) scale(1.05)"><ellipse cx="0" cy="262" rx="86" ry="10" fill="#0f2d45" opacity=".12"/>
+    <path d="M-46 4 Q-56 8 -60 40 L-68 252 Q0 264 68 252 L60 40 Q56 8 46 4 Q0 -4 -46 4Z" fill="#1f2430"/>
+    <path d="M-8 14 L-14 256 L14 256 L8 14Z" fill="#2f3646"/>
+    <path d="M-14 250 L14 250" stroke="#e8a435" stroke-width="3"/><ellipse cx="-24" cy="256" rx="16" ry="6" fill="#3a2a22"/><ellipse cx="24" cy="256" rx="16" ry="6" fill="#3a2a22"/>
+    <path d="M-56 18 Q-70 60 -40 104 L-24 94 Q-48 62 -42 36Z" fill="#1f2430" />
+    <path d="M56 18 Q70 60 40 104 L24 94 Q48 62 42 36Z" fill="#1f2430" />
+    
+  <g transform="translate(-26 70) rotate(-6)">
+    <rect width="52" height="62" rx="5" fill="#e8a435"/><rect x="6" y="6" width="40" height="50" rx="3" fill="#ffffff" opacity=".18"/>
+    <text x="26" y="42" font-family="Tahoma, 'Segoe UI', 'Noto Sans Arabic', Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">أ</text>
+  </g>
+    <circle cx="-30" cy="102" r="9" fill="#d9a07a"/><circle cx="30" cy="102" r="9" fill="#d9a07a"/>
+    <path d="M-34 -62 Q-38 -100 0 -101 Q38 -100 34 -62 Q44 -20 42 22 L-42 22 Q-44 -20 -34 -62Z" fill="#2a3142"/>
+    
+    <ellipse cx="0" cy="-48" rx="26" ry="31" fill="#d9a07a"/>
+    
+    <ellipse cx="-10" cy="-51" rx="3.2" ry="3.8" fill="#173b36"/>
+    <ellipse cx="10" cy="-51" rx="3.2" ry="3.8" fill="#173b36"/>
+    <path d="M-14 -55 l-3 -2 M14 -55 l3 -2" stroke="#173b36" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M-16 -60 q6 -4 12 -1 M4 -61 q6 -3 12 1" stroke="#2b1d16" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M1 -47 q3 6 -2 8" stroke="#00000022" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="-15" cy="-40" r="5" fill="#e8836f" opacity=".3"/>
+    <circle cx="15" cy="-40" r="5" fill="#e8836f" opacity=".3"/>
+    <path d="M-8 -33 q8 7 16 0" stroke="#7a3b2e" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M-33 -64 Q0 -108 33 -64 Q38 -32 27 -14 Q23 -40 21 -54 Q13 -71 0 -71 Q-13 -71 -21 -54 Q-23 -40 -27 -14 Q-38 -32 -33 -64Z" fill="#2a3142"/>
+    <path d="M-27 -20 Q0 -2 27 -20 L29 -6 Q0 14 -29 -6Z" fill="#2a3142"/></g>
+    <g transform="translate(200 292) scale(0.78)"><ellipse cx="0" cy="262" rx="86" ry="10" fill="#0f2d45" opacity=".12"/>
+    <path d="M-50 4 Q-58 8 -62 40 L-70 250 Q0 262 70 250 L62 40 Q58 8 50 4 Q0 -6 -50 4Z" fill="#fbfbf7" stroke="#c9d3d0" stroke-width="2"/>
+    <path d="M0 4 V72" stroke="#c9d3d0" stroke-width="2"/>
+    <circle cx="0" cy="22" r="2.2" fill="#c9d3d0"/><circle cx="0" cy="38" r="2.2" fill="#c9d3d0"/><circle cx="0" cy="54" r="2.2" fill="#c9d3d0"/>
+    <path d="M-12 2 Q0 9 12 2" stroke="#c9d3d0" stroke-width="2" fill="none"/><ellipse cx="-24" cy="256" rx="16" ry="6" fill="#6b4a35"/><ellipse cx="24" cy="256" rx="16" ry="6" fill="#6b4a35"/><path d="M44 14 Q72 -6 80 -48 L62 -54 Q58 -16 36 4Z" fill="#fbfbf7" stroke="#c9d3d0" stroke-width="2"/><circle cx="72" cy="-58" r="10" fill="#e2b48d"/>
+    <path d="M64 -70 l-4 -8 M72 -72 l0 -9 M80 -70 l4 -8" stroke="#e2b48d" stroke-width="4" stroke-linecap="round"/>
+    <rect x="-8" y="-20" width="16" height="22" fill="#e2b48d"/>
+    
+    <ellipse cx="0" cy="-48" rx="26" ry="31" fill="#e2b48d"/>
+    
+    <ellipse cx="-10" cy="-51" rx="3.2" ry="3.8" fill="#173b36"/>
+    <ellipse cx="10" cy="-51" rx="3.2" ry="3.8" fill="#173b36"/>
+    
+    <path d="M-16 -60 q6 -4 12 -1 M4 -61 q6 -3 12 1" stroke="#2b1d16" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M1 -47 q3 6 -2 8" stroke="#00000022" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="-15" cy="-40" r="5" fill="#e8836f" opacity=".3"/>
+    <circle cx="15" cy="-40" r="5" fill="#e8836f" opacity=".3"/>
+    <path d="M-8 -33 q8 7 16 0" stroke="#7a3b2e" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M-27 -52 Q-28 -86 0 -86 Q28 -86 27 -52 Q22 -70 0 -71 Q-22 -70 -27 -52Z" fill="#2b1d16"/></g>
+    <g>
+      <path d="M70 352 H570 Q586 352 586 368 V384 H54 V368 Q54 352 70 352Z" fill="#d9a86c"/>
+      <rect x="54" y="384" width="532" height="14" fill="#b98549"/>
+      <rect x="100" y="398" width="18" height="80" fill="#b98549"/><rect x="522" y="398" width="18" height="80" fill="#b98549"/>
+    </g>
+    <g transform="translate(250 312)">
+      <path d="M0 40 L70 28 L70 -8 L0 4Z" fill="#fffdf6" stroke="#c9d3d0" stroke-width="2"/>
+      <path d="M140 40 L70 28 L70 -8 L140 4Z" fill="#fffdf6" stroke="#c9d3d0" stroke-width="2"/>
+      <text x="36" y="26" font-family="Tahoma, 'Segoe UI', 'Noto Sans Arabic', Arial, sans-serif" font-size="22" font-weight="700" fill="#157a68" text-anchor="middle">أ ب</text>
+      <text x="106" y="26" font-family="Tahoma, 'Segoe UI', 'Noto Sans Arabic', Arial, sans-serif" font-size="22" font-weight="700" fill="#e8a435" text-anchor="middle">ت ث</text>
+    </g>
+    <g transform="translate(420 330) rotate(-20)"><rect width="56" height="8" rx="3" fill="#e8a435"/><path d="M56 0 l10 4 l-10 4Z" fill="#f3e3c3"/></g>
+    <g transform="translate(70 150)">
+      <path d="M0 0 h96 q14 0 14 14 v44 q0 14 -14 14 h-58 l-18 18 v-18 h-20 q-14 0 -14 -14 v-44 q0 -14 14 -14Z" fill="#ffffff"/>
+      <text x="48" y="48" font-family="Tahoma, 'Segoe UI', 'Noto Sans Arabic', Arial, sans-serif" font-size="30" font-weight="700" fill="#157a68" text-anchor="middle">أ ب ت</text>
+    </g></svg>

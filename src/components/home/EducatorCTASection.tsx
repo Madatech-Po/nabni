@@ -5,6 +5,7 @@ import { GraduationCap, MailOpen, BadgeCheck, CheckCircle2 } from 'lucide-react'
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { containerSx, type Tone } from '@/theme/tones';
+import Illustration from '@/components/brand/Illustration';
 
 const FEATURES = [
   {
@@ -79,6 +80,9 @@ export default function EducatorCTASection() {
             انضم إلى يَنبوع وأنشئ ملفك مجانًا، وخلّ الأسر اللي تدوّر على خبرتك توصل لك بسهولة.
           </Typography>
         </Box>
+
+        {/* Gulf educators (NAB-169): a teacher in thobe, ghutra and agal and a specialist in abaya. */}
+        <Illustration name="educators" sx={{ maxWidth: 560, mx: 'auto', mb: 6 }} />
 
         <Grid container spacing={3} sx={{ mb: 6 }}>
           {FEATURES.map((feature, index) => (

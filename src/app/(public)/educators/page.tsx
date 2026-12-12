@@ -1,5 +1,5 @@
 import { Container, Typography, Grid, Box } from '@mui/material';
-import Image from 'next/image';
+import Illustration from '@/components/brand/Illustration';
 import { parsePositiveIntId } from '@/utils/searchParams';
 import { getEducators } from '@/services/tutors';
 import TutorFilters from '@/components/educators/TutorFilters';
@@ -30,9 +30,7 @@ export default async function EducatorsPage(
 
       {tutors.length === 0 ? (
         <Box sx={{ textAlign: 'center', py: 8 }}>
-          <Box sx={{ position: 'relative', height: 200, mb: 4 }}>
-            <Image src="/images/empty_educators.jpg" alt="لا يوجد معلمون" fill style={{ objectFit: 'contain' }} />
-          </Box>
+          <Illustration name="emptyEducators" framed sx={{ maxWidth: 360, mx: 'auto', mb: 4 }} />
           <Typography variant="h6" color="text.secondary">
             لا يوجد معلمون مطابقون حالياً.
           </Typography>

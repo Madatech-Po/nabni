@@ -5,6 +5,7 @@ import { Box, Container, Typography, Grid, Card, CardContent, Button } from '@mu
 import { Search, MessageSquare, Handshake } from 'lucide-react';
 import Link from 'next/link';
 import { containerSx, type Tone } from '@/theme/tones';
+import Illustration from '@/components/brand/Illustration';
 
 const STEPS = [
   {
@@ -68,7 +69,7 @@ export default function HowItWorksSection() {
   return (
     <Box sx={{ py: { xs: 8, md: 10 }, bgcolor: 'm3.surfaceContainerLow', overflow: 'hidden' }}>
       <Container maxWidth="lg">
-        <Box sx={{ textAlign: 'center', mb: 8 }}>
+        <Box sx={{ textAlign: 'center', mb: 4 }}>
           <Typography variant="h2" color="text.primary" gutterBottom>
             كيف يشتغل يَنبوع؟
           </Typography>
@@ -76,6 +77,9 @@ export default function HowItWorksSection() {
             ثلاث خطوات بسيطة، ويبدأ طفلك رحلته.
           </Typography>
         </Box>
+
+        {/* A Gulf family choosing a specialist together (NAB-169). */}
+        <Illustration name="family" framed sx={{ maxWidth: 520, mx: 'auto', mb: 6 }} />
 
         <Box sx={{ position: 'relative' }}>
           {/* The dashed line that joins the steps (desktop only). */}

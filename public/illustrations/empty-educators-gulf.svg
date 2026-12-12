@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-label="مختصة ترحّب بك"><title>مختصة ترحّب بك</title><defs>
+  <pattern id="shemagh" width="9" height="9" patternUnits="userSpaceOnUse">
+    <rect width="9" height="9" fill="#ffffff"/>
+    <path d="M0 4.5h9M4.5 0v9" stroke="#c0392b" stroke-width="1.8"/>
+    <rect x="3.2" y="3.2" width="2.6" height="2.6" fill="#c0392b"/>
+  </pattern>
+</defs>
+    <path d="M20 170 C20 38 172 50 229 50 C381 50 400 122 400 170 C400 266 286 290 191 290 C58 290 20 242 20 170Z" fill="#a8f0e6" opacity="0.55"/>
+    <g transform="translate(60 50)" opacity="1"><rect x="-9" y="-9" width="18" height="18" fill="#f5c97d"/><rect x="-9" y="-9" width="18" height="18" fill="#f5c97d" transform="rotate(45)"/></g><g transform="translate(370 70)" opacity="0.8"><rect x="-7" y="-7" width="14" height="14" fill="#e8a435"/><rect x="-7" y="-7" width="14" height="14" fill="#e8a435" transform="rotate(45)"/></g>
+    <g transform="translate(150 112) scale(0.66)"><ellipse cx="0" cy="262" rx="86" ry="10" fill="#0f2d45" opacity=".12"/>
+    <path d="M-46 4 Q-56 8 -60 40 L-68 252 Q0 264 68 252 L60 40 Q56 8 46 4 Q0 -4 -46 4Z" fill="#1f2430"/>
+    <path d="M-8 14 L-14 256 L14 256 L8 14Z" fill="#2f3646"/>
+    <path d="M-14 250 L14 250" stroke="#e8a435" stroke-width="3"/><ellipse cx="-24" cy="256" rx="16" ry="6" fill="#3a2a22"/><ellipse cx="24" cy="256" rx="16" ry="6" fill="#3a2a22"/><g transform="scale(-1 1)"><path d="M56 18 Q72 80 66 142 L48 142 Q50 80 44 40Z" fill="#1f2430" /><circle cx="57" cy="148" r="9" fill="#d9a07a"/></g><path d="M44 14 Q72 -6 80 -48 L62 -54 Q58 -16 36 4Z" fill="#1f2430" /><circle cx="72" cy="-58" r="10" fill="#d9a07a"/>
+    <path d="M64 -70 l-4 -8 M72 -72 l0 -9 M80 -70 l4 -8" stroke="#d9a07a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-34 -62 Q-38 -100 0 -101 Q38 -100 34 -62 Q44 -20 42 22 L-42 22 Q-44 -20 -34 -62Z" fill="#2a3142"/>
+    
+    <ellipse cx="0" cy="-48" rx="26" ry="31" fill="#d9a07a"/>
+    
+    <ellipse cx="-10" cy="-51" rx="3.2" ry="3.8" fill="#173b36"/>
+    <ellipse cx="10" cy="-51" rx="3.2" ry="3.8" fill="#173b36"/>
+    <path d="M-14 -55 l-3 -2 M14 -55 l3 -2" stroke="#173b36" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M-16 -60 q6 -4 12 -1 M4 -61 q6 -3 12 1" stroke="#2b1d16" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M1 -47 q3 6 -2 8" stroke="#00000022" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="-15" cy="-40" r="5" fill="#e8836f" opacity=".3"/>
+    <circle cx="15" cy="-40" r="5" fill="#e8836f" opacity=".3"/>
+    <path d="M-8 -33 q8 7 16 0" stroke="#7a3b2e" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M-33 -64 Q0 -108 33 -64 Q38 -32 27 -14 Q23 -40 21 -54 Q13 -71 0 -71 Q-13 -71 -21 -54 Q-23 -40 -27 -14 Q-38 -32 -33 -64Z" fill="#2a3142"/>
+    <path d="M-27 -20 Q0 -2 27 -20 L29 -6 Q0 14 -29 -6Z" fill="#2a3142"/></g>
+    <g transform="translate(220 120)">
+      <rect width="150" height="90" rx="12" fill="#ffffff" stroke="#c9d3d0" stroke-width="4"/>
+      <text x="75" y="56" font-family="Tahoma, 'Segoe UI', 'Noto Sans Arabic', Arial, sans-serif" font-size="30" font-weight="700" fill="#157a68" text-anchor="middle">قريبًا</text>
+      <rect x="68" y="90" width="14" height="70" fill="#b98549"/>
+    </g></svg>

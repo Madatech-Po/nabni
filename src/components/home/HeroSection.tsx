@@ -5,7 +5,7 @@ import SearchRounded from '@mui/icons-material/SearchRounded';
 import AddCircleOutlineRounded from '@mui/icons-material/AddCircleOutlineRounded';
 import SchoolRounded from '@mui/icons-material/SchoolRounded';
 import Link from 'next/link';
-import Image from 'next/image';
+import Illustration from '@/components/brand/Illustration';
 import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 
@@ -79,15 +79,8 @@ export default function HeroSection() {
           </Grid>
 
           <Grid item xs={12} md={6}>
-            <Box sx={{ position: 'relative', height: { xs: 280, md: 460 }, width: '100%', borderRadius: '28px', overflow: 'hidden', bgcolor: 'm3.primaryContainer' }}>
-              <Image
-                src="/images/hero_natural.jpg"
-                alt="طفل يتعلم مع معلم"
-                fill
-                style={{ objectFit: 'cover' }}
-                priority
-              />
-            </Box>
+            {/* A Gulf scene (NAB-169) on the primary container, which follows light and dark mode. */}
+            <Illustration name="hero" priority framed />
           </Grid>
         </Grid>
       </Container>

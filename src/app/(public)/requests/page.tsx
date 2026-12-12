@@ -1,6 +1,6 @@
 import { Container, Typography, Grid, Box, Button } from '@mui/material';
 import Link from 'next/link';
-import Image from 'next/image';
+import Illustration from '@/components/brand/Illustration';
 import { parsePositiveIntId } from '@/utils/searchParams';
 import { getOpenRequests } from '@/services/requests';
 import RequestFilters from '@/components/requests/RequestFilters';
@@ -65,9 +65,7 @@ export default async function RequestsPage(
 
       {requests.length === 0 ? (
         <Box sx={{ textAlign: 'center', py: 8 }}>
-          <Box sx={{ position: 'relative', height: 200, mb: 4 }}>
-            <Image src="/images/empty_requests.jpg" alt="لا توجد طلبات" fill style={{ objectFit: 'contain' }} />
-          </Box>
+          <Illustration name="emptyRequests" framed sx={{ maxWidth: 360, mx: 'auto', mb: 4 }} />
           <Typography variant="h6" color="text.secondary">
             لا توجد طلبات مطابقة حالياً.
           </Typography>
