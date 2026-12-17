@@ -54,7 +54,7 @@ describe('HeroSection search (NAB-130)', () => {
   });
 });
 
-describe('HeroSection buttons follow the viewer (NAB-170, NAB-171, NAB-172)', () => {
+describe('HeroSection buttons follow the viewer (NAB-170 to NAB-173)', () => {
   const link = (name: string) => screen.queryByRole('link', { name });
 
   it.each(['visitor', 'parent', 'educator', 'admin'] as const)('never offers %s a request form', (role) => {
@@ -77,10 +77,19 @@ describe('HeroSection buttons follow the viewer (NAB-170, NAB-171, NAB-172)', ()
     expect(link('تصفّح طلبات أولياء الأمور')).toBeNull();
   });
 
-  it('sends educators to the open requests', () => {
+  it('gives educators the open requests instead of the educator search', () => {
     render(<HeroSection viewerRole="educator" />);
 
-    expect(link('انضم كمتخصص')).toBeNull();
     expect(link('تصفّح طلبات أولياء الأمور')).toHaveAttribute('href', '/requests');
+    expect(screen.queryByRole('search')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'ابحث عن متخصص' })).toBeNull();
+    expect(link('انضم كمتخصص')).toBeNull();
+  });
+
+  it.each(['visitor', 'parent', 'admin'] as const)('keeps the educator search for %s', (role) => {
+    render(<HeroSection viewerRole={role} />);
+
+    expect(screen.getByRole('search')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'ابحث عن متخصص' })).toBeInTheDocument();
   });
 });
