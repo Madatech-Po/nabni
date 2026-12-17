@@ -17,12 +17,12 @@ export function educatorSearchHref(text: string): string {
 }
 
 /**
- * The hero's extra buttons follow who is looking (NAB-170): educators and admins get the open
- * requests, and joining as an educator is for visitors only, like the header link (NAB-100).
- * There is no "post a request" button here (NAB-171): parents post from their dashboard.
+ * The hero's extra buttons follow who is looking (NAB-170): educators get the open requests,
+ * and joining as an educator is for visitors only, like the header link (NAB-100). Admins work
+ * from «لوحتي» in the header, so they get the search only (NAB-172). There is no "post a
+ * request" button here (NAB-171): parents post from their dashboard.
  */
 export default function HeroSection({ viewerRole = 'visitor' }: { viewerRole?: ViewerRole }) {
-  const seesRequests = viewerRole === 'educator' || viewerRole === 'admin';
   const router = useRouter();
   const [search, setSearch] = useState('');
 
@@ -74,7 +74,7 @@ export default function HeroSection({ viewerRole = 'visitor' }: { viewerRole?: V
                   <Button type="submit" variant="contained" size="large" startIcon={<SearchRounded />} sx={{ whiteSpace: 'nowrap' }}>
                     ابحث عن متخصص
                   </Button>
-                  {seesRequests && (
+                  {viewerRole === 'educator' && (
                     <Button component={Link} href="/requests" variant="tonal" size="large" startIcon={<AssignmentRounded />} sx={{ whiteSpace: 'nowrap' }}>
                       تصفّح طلبات أولياء الأمور
                     </Button>
