@@ -2,7 +2,6 @@
 
 import { Box, Container, Typography, Button, TextField, InputAdornment, Grid } from '@mui/material';
 import SearchRounded from '@mui/icons-material/SearchRounded';
-import AddCircleOutlineRounded from '@mui/icons-material/AddCircleOutlineRounded';
 import AssignmentRounded from '@mui/icons-material/AssignmentRounded';
 import SchoolRounded from '@mui/icons-material/SchoolRounded';
 import Link from 'next/link';
@@ -18,12 +17,12 @@ export function educatorSearchHref(text: string): string {
 }
 
 /**
- * The hero's second button follows who is looking (NAB-170): families post a request, while
- * educators and admins can't, so they get the open requests instead. Joining as an educator
- * is for visitors only, like the header link (NAB-100).
+ * The hero's extra buttons follow who is looking (NAB-170): educators and admins get the open
+ * requests, and joining as an educator is for visitors only, like the header link (NAB-100).
+ * There is no "post a request" button here (NAB-171): parents post from their dashboard.
  */
 export default function HeroSection({ viewerRole = 'visitor' }: { viewerRole?: ViewerRole }) {
-  const canPostRequest = viewerRole === 'visitor' || viewerRole === 'parent';
+  const seesRequests = viewerRole === 'educator' || viewerRole === 'admin';
   const router = useRouter();
   const [search, setSearch] = useState('');
 
@@ -75,11 +74,7 @@ export default function HeroSection({ viewerRole = 'visitor' }: { viewerRole?: V
                   <Button type="submit" variant="contained" size="large" startIcon={<SearchRounded />} sx={{ whiteSpace: 'nowrap' }}>
                     ابحث عن متخصص
                   </Button>
-                  {canPostRequest ? (
-                    <Button component={Link} href="/requests/new" variant="tonal" size="large" startIcon={<AddCircleOutlineRounded />} sx={{ whiteSpace: 'nowrap' }}>
-                      أنشئ طلبًا
-                    </Button>
-                  ) : (
+                  {seesRequests && (
                     <Button component={Link} href="/requests" variant="tonal" size="large" startIcon={<AssignmentRounded />} sx={{ whiteSpace: 'nowrap' }}>
                       تصفّح طلبات أولياء الأمور
                     </Button>

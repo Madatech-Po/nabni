@@ -54,28 +54,32 @@ describe('HeroSection search (NAB-130)', () => {
   });
 });
 
-describe('HeroSection buttons follow the viewer (NAB-170)', () => {
+describe('HeroSection buttons follow the viewer (NAB-170, NAB-171)', () => {
   const link = (name: string) => screen.queryByRole('link', { name });
 
-  it('offers visitors the request form and joining as an educator', () => {
+  it.each(['visitor', 'parent', 'educator', 'admin'] as const)('never offers %s a request form', (role) => {
+    render(<HeroSection viewerRole={role} />);
+
+    expect(link('أنشئ طلبًا')).toBeNull();
+  });
+
+  it('offers visitors joining as an educator', () => {
     render(<HeroSection />);
 
-    expect(link('أنشئ طلبًا')).toHaveAttribute('href', '/requests/new');
     expect(link('انضم كمتخصص')).toHaveAttribute('href', '/register?role=educator');
     expect(link('تصفّح طلبات أولياء الأمور')).toBeNull();
   });
 
-  it('offers parents the request form but not joining', () => {
+  it('shows parents the search only', () => {
     render(<HeroSection viewerRole="parent" />);
 
-    expect(link('أنشئ طلبًا')).toHaveAttribute('href', '/requests/new');
     expect(link('انضم كمتخصص')).toBeNull();
+    expect(link('تصفّح طلبات أولياء الأمور')).toBeNull();
   });
 
-  it.each(['educator', 'admin'] as const)('sends %s to the open requests instead of the form', (role) => {
+  it.each(['educator', 'admin'] as const)('sends %s to the open requests', (role) => {
     render(<HeroSection viewerRole={role} />);
 
-    expect(link('أنشئ طلبًا')).toBeNull();
     expect(link('انضم كمتخصص')).toBeNull();
     expect(link('تصفّح طلبات أولياء الأمور')).toHaveAttribute('href', '/requests');
   });
