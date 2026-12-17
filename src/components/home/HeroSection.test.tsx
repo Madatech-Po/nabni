@@ -53,3 +53,30 @@ describe('HeroSection search (NAB-130)', () => {
     expect(push).toHaveBeenCalledWith('/educators');
   });
 });
+
+describe('HeroSection buttons follow the viewer (NAB-170)', () => {
+  const link = (name: string) => screen.queryByRole('link', { name });
+
+  it('offers visitors the request form and joining as an educator', () => {
+    render(<HeroSection />);
+
+    expect(link('أنشئ طلبًا')).toHaveAttribute('href', '/requests/new');
+    expect(link('انضم كمتخصص')).toHaveAttribute('href', '/register?role=educator');
+    expect(link('تصفّح طلبات أولياء الأمور')).toBeNull();
+  });
+
+  it('offers parents the request form but not joining', () => {
+    render(<HeroSection viewerRole="parent" />);
+
+    expect(link('أنشئ طلبًا')).toHaveAttribute('href', '/requests/new');
+    expect(link('انضم كمتخصص')).toBeNull();
+  });
+
+  it.each(['educator', 'admin'] as const)('sends %s to the open requests instead of the form', (role) => {
+    render(<HeroSection viewerRole={role} />);
+
+    expect(link('أنشئ طلبًا')).toBeNull();
+    expect(link('انضم كمتخصص')).toBeNull();
+    expect(link('تصفّح طلبات أولياء الأمور')).toHaveAttribute('href', '/requests');
+  });
+});

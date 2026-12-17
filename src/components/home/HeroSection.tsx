@@ -3,11 +3,13 @@
 import { Box, Container, Typography, Button, TextField, InputAdornment, Grid } from '@mui/material';
 import SearchRounded from '@mui/icons-material/SearchRounded';
 import AddCircleOutlineRounded from '@mui/icons-material/AddCircleOutlineRounded';
+import AssignmentRounded from '@mui/icons-material/AssignmentRounded';
 import SchoolRounded from '@mui/icons-material/SchoolRounded';
 import Link from 'next/link';
 import Illustration from '@/components/brand/Illustration';
 import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
+import type { ViewerRole } from '@/services/viewer';
 
 /** Where the hero search goes: the directory, searched by the trimmed text if there is any (NAB-130). */
 export function educatorSearchHref(text: string): string {
@@ -15,7 +17,13 @@ export function educatorSearchHref(text: string): string {
   return q ? `/educators?${new URLSearchParams({ q }).toString()}` : '/educators';
 }
 
-export default function HeroSection() {
+/**
+ * The hero's second button follows who is looking (NAB-170): families post a request, while
+ * educators and admins can't, so they get the open requests instead. Joining as an educator
+ * is for visitors only, like the header link (NAB-100).
+ */
+export default function HeroSection({ viewerRole = 'visitor' }: { viewerRole?: ViewerRole }) {
+  const canPostRequest = viewerRole === 'visitor' || viewerRole === 'parent';
   const router = useRouter();
   const [search, setSearch] = useState('');
 
@@ -67,12 +75,20 @@ export default function HeroSection() {
                   <Button type="submit" variant="contained" size="large" startIcon={<SearchRounded />} sx={{ whiteSpace: 'nowrap' }}>
                     ابحث عن متخصص
                   </Button>
-                  <Button component={Link} href="/requests/new" variant="tonal" size="large" startIcon={<AddCircleOutlineRounded />} sx={{ whiteSpace: 'nowrap' }}>
-                    أنشئ طلبًا
-                  </Button>
-                  <Button component={Link} href="/register?role=educator" variant="outlined" size="large" startIcon={<SchoolRounded />} sx={{ whiteSpace: 'nowrap' }}>
-                    انضم كمتخصص
-                  </Button>
+                  {canPostRequest ? (
+                    <Button component={Link} href="/requests/new" variant="tonal" size="large" startIcon={<AddCircleOutlineRounded />} sx={{ whiteSpace: 'nowrap' }}>
+                      أنشئ طلبًا
+                    </Button>
+                  ) : (
+                    <Button component={Link} href="/requests" variant="tonal" size="large" startIcon={<AssignmentRounded />} sx={{ whiteSpace: 'nowrap' }}>
+                      تصفّح طلبات أولياء الأمور
+                    </Button>
+                  )}
+                  {viewerRole === 'visitor' && (
+                    <Button component={Link} href="/register?role=educator" variant="outlined" size="large" startIcon={<SchoolRounded />} sx={{ whiteSpace: 'nowrap' }}>
+                      انضم كمتخصص
+                    </Button>
+                  )}
                 </Box>
               </Box>
             </Box>
